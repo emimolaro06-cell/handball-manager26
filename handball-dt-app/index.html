@@ -1959,26 +1959,26 @@ button,[data-go],[data-act]{touch-action:manipulation}
 .f4-plate{position:absolute;left:50%;bottom:10vh;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:2px;padding:14px 44px;background:linear-gradient(180deg,#123a8a,#0a1f55);color:#fff;clip-path:polygon(18px 0,calc(100% - 18px) 0,100% 50%,calc(100% - 18px) 100%,18px 100%,0 50%);opacity:0;animation:spFade .6s 2.2s forwards;white-space:nowrap}
 .f4-plate span{font-size:12px;font-weight:800;letter-spacing:.18em;color:#BFD3F5}.f4-plate b{font-family:"Barlow Condensed",sans-serif;font-size:36px;font-weight:700;line-height:1}.f4-plate em{font-style:normal;font-size:14px;color:#BFD3F5}
 /* ===== Tiempo muerto ===== */
-.tm-ov{position:fixed;inset:0;z-index:330;display:flex;flex-direction:column;background:rgba(4,8,12,.92);animation:itIn .25s ease-out}
-.tm-ov.out{animation:itOut .3s ease-in forwards}
-.tm-head{display:flex;align-items:center;justify-content:center;gap:24px;padding:16px 0 0}
-.tm-k{font-family:"Barlow Condensed",sans-serif;font-size:30px;font-weight:700;letter-spacing:.12em;color:#fff;background:var(--c1);padding:2px 16px;clip-path:polygon(8% 0,100% 0,92% 100%,0 100%);animation:vsIn .4s ease-out}
-.tm-head b{display:flex;align-items:center;gap:12px;font-family:"Barlow Condensed",sans-serif;font-size:40px;color:#fff}
-.tm-min{font-family:"Barlow Condensed",sans-serif;font-size:26px;color:#AAB6C2}
-.tm-huddle{position:relative;flex:1;min-height:220px;display:grid;place-items:center}
-.tm-board{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;gap:4px;animation:luIn .4s .2s both}
-.tm-board svg{width:130px}.tm-board span{font-family:"Barlow Condensed",sans-serif;font-weight:700;color:var(--accent);letter-spacing:.1em}
-.tm-pl{position:absolute;left:50%;top:50%;margin:-28px 0 0 -28px;transform:translate(var(--x),var(--y));animation:tmIn .5s var(--d) cubic-bezier(.2,.9,.25,1.1) both}
+.to-ov{position:fixed;inset:0;z-index:330;display:flex;flex-direction:column;background:rgba(4,8,12,.92);animation:itIn .25s ease-out}
+.to-ov.out{animation:itOut .3s ease-in forwards}
+.to-head{display:flex;align-items:center;justify-content:center;gap:24px;padding:16px 0 0}
+.to-k{font-family:"Barlow Condensed",sans-serif;font-size:30px;font-weight:700;letter-spacing:.12em;color:#fff;background:var(--c1);padding:2px 16px;clip-path:polygon(8% 0,100% 0,92% 100%,0 100%);animation:vsIn .4s ease-out}
+.to-head b{display:flex;align-items:center;gap:12px;font-family:"Barlow Condensed",sans-serif;font-size:40px;color:#fff}
+.to-min{font-family:"Barlow Condensed",sans-serif;font-size:26px;color:#AAB6C2}
+.to-huddle{position:relative;flex:1;min-height:220px;display:grid;place-items:center}
+.to-board{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;gap:4px;animation:luIn .4s .2s both}
+.to-board svg{width:130px}.to-board span{font-family:"Barlow Condensed",sans-serif;font-weight:700;color:var(--accent);letter-spacing:.1em}
+.to-pl{position:absolute;left:50%;top:50%;margin:-28px 0 0 -28px;transform:translate(var(--x),var(--y));animation:tmIn .5s var(--d) cubic-bezier(.2,.9,.25,1.1) both}
 @keyframes tmIn{from{transform:translate(calc(var(--x) * 3),calc(var(--y) * 3));opacity:0}to{transform:translate(var(--x),var(--y));opacity:1}}
-.tm-bar{position:relative;height:26px;margin:0 26px;background:rgba(255,255,255,.08)}
-.tm-bar i{position:absolute;inset:0;background:var(--accent);transform-origin:left;transition:transform .25s linear}
-.tm-bar span{position:relative;display:block;text-align:center;font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:18px;line-height:26px;color:#fff;mix-blend-mode:difference}
-.tm-box{flex:none;background:#0E151C;border-top:4px solid var(--c1);padding:12px 26px 16px;display:flex;flex-direction:column;gap:8px;margin-top:10px}
-.tm-q{margin:0;font-size:17px;font-weight:600;color:#fff}
-.tm-opts{display:flex;flex-wrap:wrap;gap:8px}.tm-opts .topt{flex:1 1 200px;text-align:left}
-.tm-bar span{position:absolute;inset:0;width:100%;text-align:center;mix-blend-mode:normal;color:#0B1117;font-size:17px}
-.tm-bar span::after{content:" segundos"}
-.tm-ov{background:rgba(4,8,12,.94)}
+.to-bar{position:relative;height:26px;margin:0 26px;background:rgba(255,255,255,.08)}
+.to-bar i{position:absolute;inset:0;background:var(--accent);transform-origin:left;transition:transform .25s linear}
+.to-bar span{position:relative;display:block;text-align:center;font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:18px;line-height:26px;color:#fff;mix-blend-mode:difference}
+.to-box{flex:none;background:#0E151C;border-top:4px solid var(--c1);padding:12px 26px 16px;display:flex;flex-direction:column;gap:8px;margin-top:10px}
+.to-q{margin:0;font-size:17px;font-weight:600;color:#fff}
+.to-opts{display:flex;flex-wrap:wrap;gap:8px}.to-opts .topt{flex:1 1 200px;text-align:left}
+.to-bar span{position:absolute;inset:0;width:100%;text-align:center;mix-blend-mode:normal;color:#0B1117;font-size:17px}
+.to-bar span::after{content:" segundos"}
+.to-ov{background:rgba(4,8,12,.94)}
 /* informe del rival */
 .scout{display:grid;grid-template-columns:300px minmax(0,1fr) 340px;gap:14px;align-items:stretch;height:calc(100vh - 170px);min-height:480px}
 .scout .card{margin:0;display:flex;flex-direction:column;gap:8px;min-height:0}
@@ -2019,6 +2019,7 @@ button,[data-go],[data-act]{touch-action:manipulation}
   .train-grid>.card.flush.span2{grid-column:2;grid-row:1/span 4}
   .train-grid .week{grid-template-columns:repeat(7,minmax(0,1fr))}
 }
+.tm-hint .kicker{display:inline}@media (max-width:1440px){.tm-hint{-webkit-line-clamp:2}}
 
 </style>
 </head>
@@ -6003,7 +6004,7 @@ function liveDom() {
 function startLive() { if (!UI.live.teams) setupLive(); stopLive(); UI.live.lastNow = null; liveDom(); LIVE_RAF = requestAnimationFrame(liveFrame); }
 function updateLive() { liveDom(); }
 function pullEvents(L) { const n = L.M.events.slice(L.evIdx || 0); L.evIdx = L.M.events.length; L.queue.push(...n); }
-function liveSkip() { const L = UI.live, M = L.M; L.silent = true; crowdStop(); const ov = document.getElementById("intro-ov"); if (ov) ov.remove(); const lr = document.getElementById("lr-ov"); if (lr) lr.remove(); const tmo = document.getElementById("tm-ov"); if (tmo) { clearInterval(L.tmT); L.tm = null; tmo.remove(); } L.hl = null; L.banner = null; finishMatch(DB, M); pullEvents(L); L.queue.forEach(e => showEv(L, e)); L.queue = []; L.sec = 3600; L.half = true; L.done = true; L.paused = false; L.score = M.score.slice(); syncTeams(L); finalizeLive(); liveDom(); }
+function liveSkip() { const L = UI.live, M = L.M; L.silent = true; crowdStop(); const ov = document.getElementById("intro-ov"); if (ov) ov.remove(); const lr = document.getElementById("lr-ov"); if (lr) lr.remove(); const tmo = document.getElementById("to-ov"); if (tmo) { clearInterval(L.tmT); L.tm = null; tmo.remove(); } L.hl = null; L.banner = null; finishMatch(DB, M); pullEvents(L); L.queue.forEach(e => showEv(L, e)); L.queue = []; L.sec = 3600; L.half = true; L.done = true; L.paused = false; L.score = M.score.slice(); syncTeams(L); finalizeLive(); liveDom(); }
 function finalizeLive() { const L = UI.live; if (L.finalized) return; L.finalized = true; applyMyResult(matchResult(L.M)); }
 
 // ---------- TÁCTICAS: cancha ----------
@@ -7183,24 +7184,24 @@ render = function () { _render(); if (G && UI.view === "live" && UI.live) startL
 document.addEventListener("pointerdown", e => { const b = e.target.closest("button,[data-go],[data-act]"); if (!b) return; b.classList.add("pressed"); const off = () => { b.classList.remove("pressed"); removeEventListener("pointerup", off, true); removeEventListener("pointercancel", off, true); }; addEventListener("pointerup", off, true); addEventListener("pointercancel", off, true); }, true);
 // ---------- TIEMPO MUERTO: un minuto, tres decisiones ----------
 function tmStart() {
-  const L = UI.live; if (!L || L.done || document.getElementById("tm-ov")) return;
+  const L = UI.live; if (!L || L.done || document.getElementById("to-ov")) return;
   if (!timeOut(L.M, L.mine)) return;
   pullEvents(L); L.queue.forEach(x => showEv(L, x)); L.queue = L.queue.filter(x => !x._shown);
   const S = L.M.sides[L.mine], diff = L.score[L.mine] - L.score[1 - L.mine], min = Math.floor(L.sec / 60), riv = L.M.sides[1 - L.mine];
   L.paused = true; L.tm = { step: 0, fx: { until: L.M.i + 10, atk: 0.02, def: 0, to: 0 }, log: [], t0: Date.now(), runRiv: riv.run || 0 };
   const court = POS_ORDER.map(p => S.court[p]).filter(x => x != null), mine = L.mine === 0 ? L.M.home : L.M.away, [c1] = clubColors(mine);
-  const ring = court.map((pid, i) => { const a = (i / court.length) * Math.PI * 2 - Math.PI / 2; return `<span class="tm-pl" style="--x:${(Math.cos(a) * 150).toFixed(0)}px;--y:${(Math.sin(a) * 92).toFixed(0)}px;--d:${(i * 0.07).toFixed(2)}s">${jerseySVG(pid, 56)}</span>`; }).join("");
-  const ov = document.createElement("div"); ov.id = "tm-ov"; ov.className = "tm-ov"; ov.style.setProperty("--c1", c1);
-  ov.innerHTML = `<div class="tm-head"><span class="tm-k">TIEMPO MUERTO</span><b>${badge(L.M.home, 30)} ${L.score[0]} – ${L.score[1]} ${badge(L.M.away, 30)}</b><span class="tm-min">${min}'</span></div>
-    <div class="tm-huddle"><div class="tm-board"><svg viewBox="0 0 100 70"><rect x="2" y="2" width="96" height="66" rx="3" fill="#F3F5F8"/><path d="M10 60 Q50 20 90 60" fill="none" stroke="#13202D" stroke-width="1.5" stroke-dasharray="3 3"/><circle cx="30" cy="40" r="4" fill="${c1}"/><circle cx="50" cy="32" r="4" fill="${c1}"/><circle cx="70" cy="40" r="4" fill="${c1}"/><path d="M30 40 L50 32 L70 40" stroke="#13202D" stroke-width="1.2" fill="none" marker-end="url(#a)"/></svg><span>DT</span></div>${ring}</div>
-    <div class="tm-bar"><i></i><span id="tm-left">60</span></div><div class="tm-box" id="tm-box"></div>`;
+  const ring = court.map((pid, i) => { const a = (i / court.length) * Math.PI * 2 - Math.PI / 2; return `<span class="to-pl" style="--x:${(Math.cos(a) * 150).toFixed(0)}px;--y:${(Math.sin(a) * 92).toFixed(0)}px;--d:${(i * 0.07).toFixed(2)}s">${jerseySVG(pid, 56)}</span>`; }).join("");
+  const ov = document.createElement("div"); ov.id = "to-ov"; ov.className = "to-ov"; ov.style.setProperty("--c1", c1);
+  ov.innerHTML = `<div class="to-head"><span class="to-k">TIEMPO MUERTO</span><b>${badge(L.M.home, 30)} ${L.score[0]} – ${L.score[1]} ${badge(L.M.away, 30)}</b><span class="to-min">${min}'</span></div>
+    <div class="to-huddle"><div class="to-board"><svg viewBox="0 0 100 70"><rect x="2" y="2" width="96" height="66" rx="3" fill="#F3F5F8"/><path d="M10 60 Q50 20 90 60" fill="none" stroke="#13202D" stroke-width="1.5" stroke-dasharray="3 3"/><circle cx="30" cy="40" r="4" fill="${c1}"/><circle cx="50" cy="32" r="4" fill="${c1}"/><circle cx="70" cy="40" r="4" fill="${c1}"/><path d="M30 40 L50 32 L70 40" stroke="#13202D" stroke-width="1.2" fill="none" marker-end="url(#a)"/></svg><span>DT</span></div>${ring}</div>
+    <div class="to-bar"><i></i><span id="to-left">60</span></div><div class="to-box" id="to-box"></div>`;
   document.body.appendChild(ov);
   if (!SND.muted) { sWhistle(0, 0.5); crowdSurge(0.05, 1); }
   tmRender(); L.tmT = setInterval(tmTick, 250);
 }
-function tmTick() { const L = UI.live; if (!L || !L.tm) return; const left = Math.max(0, 60 - Math.floor((Date.now() - L.tm.t0) / 1000)), el = document.getElementById("tm-left"); if (el) el.textContent = left; const bar = document.querySelector(".tm-bar i"); if (bar) bar.style.transform = `scaleX(${left / 60})`; if (left <= 0) tmEnd(); }
+function tmTick() { const L = UI.live; if (!L || !L.tm) return; const left = Math.max(0, 60 - Math.floor((Date.now() - L.tm.t0) / 1000)), el = document.getElementById("to-left"); if (el) el.textContent = left; const bar = document.querySelector(".to-bar i"); if (bar) bar.style.transform = `scaleX(${left / 60})`; if (left <= 0) tmEnd(); }
 function tmRender() {
-  const L = UI.live, st = L.tm, S = L.M.sides[L.mine], box = document.getElementById("tm-box"); if (!box) return;
+  const L = UI.live, st = L.tm, S = L.M.sides[L.mine], box = document.getElementById("to-box"); if (!box) return;
   const diff = L.score[L.mine] - L.score[1 - L.mine], left = Math.round((3600 - L.sec) / 60), plays = (S.tac.plays || []);
   let q, opts;
   if (st.step === 0) { q = diff < 0 ? `Abajo por ${-diff}${st.runRiv >= 3 ? `, con un parcial de ${st.runRiv}-0 en contra` : ""}. ¿Qué les decís?` : diff > 0 ? `Arriba por ${diff}. ¿Qué les decís?` : "Empatados. ¿Qué les decís?"; opts = [["calma", "Calma: hagamos lo nuestro", "Menos pérdidas, corta la racha del rival"], ["mas", "¡Más intensidad!", "Más gol, más riesgo"], ["grito", "Enojarte con el equipo", "Puede despertarlos… o no"]]; }
@@ -7208,7 +7209,7 @@ function tmRender() {
   else { q = left <= 8 && diff < 0 ? `Quedan ${left} minutos. ¿Cómo atacamos?` : "¿Y en ataque?"; opts = [...plays.slice(0, 3).map(p => ["play:" + p.id, `Jugada: ${(getPlay(p.id) || p).name || "pizarra"}`, "La próxima pelota va con esa jugada"]), [S.tac.siete === "siempre" ? "sin7" : "con7", S.tac.siete === "siempre" ? "Vuelve el arquero" : "Jugar 7 contra 6", S.tac.siete === "siempre" ? "Se termina el arco vacío" : "Sacás al arquero: más superioridad, arco vacío"], ["libre", "Que jueguen libres", ""]]; }
   const log = st.log.map(([w, t, g]) => `<div class="lr-l ${g > 0 ? "ok" : g < 0 ? "bad" : ""}">${w ? `<span class="lr-lf me">DT</span>` : `<span class="lr-lf">${jerseySVG(POS_ORDER.map(p => S.court[p]).find(x => x != null && P(x)[2] !== "AR") || 0, 26)}</span>`}<span>${t}</span></div>`).join("");
   box.innerHTML = `<div class="lr-steps">${[0, 1, 2].map(i => `<i class="${i < st.step ? "done" : i === st.step ? "on" : ""}"></i>`).join("")}<span>${["El mensaje", "La defensa", "El ataque"][Math.min(2, st.step)]}</span></div><div class="lr-log">${log}</div>
-    ${st.step < 3 ? `<p class="tm-q">${esc(q)}</p><div class="tm-opts">${opts.map(([k, t, d], i) => `<button class="topt ${i ? "" : "on1"}" data-tmo="${k}"><b>${esc(t)}</b>${d ? `<span class="muted sm">${esc(d)}</span>` : ""}</button>`).join("")}</div>` : `<div class="lr-opts"><button class="btn" data-act="tmout">Volver a la cancha</button></div>`}`;
+    ${st.step < 3 ? `<p class="to-q">${esc(q)}</p><div class="to-opts">${opts.map(([k, t, d], i) => `<button class="topt ${i ? "" : "on1"}" data-tmo="${k}"><b>${esc(t)}</b>${d ? `<span class="muted sm">${esc(d)}</span>` : ""}</button>`).join("")}</div>` : `<div class="lr-opts"><button class="btn" data-act="tmout">Volver a la cancha</button></div>`}`;
 }
 function tmPick(k) {
   const L = UI.live, st = L.tm; if (!st) return; const S = L.M.sides[L.mine], fx = st.fx, diff = L.score[L.mine] - L.score[1 - L.mine];
@@ -7232,7 +7233,7 @@ function tmPick(k) {
 function tmEnd() {
   const L = UI.live; if (!L || !L.tm) return; clearInterval(L.tmT);
   const S = L.M.sides[L.mine]; S.tmFx = L.tm.fx; L.tm = null; L.paused = false;
-  const ov = document.getElementById("tm-ov"); if (ov) { ov.classList.add("out"); setTimeout(() => ov.remove(), 300); }
+  const ov = document.getElementById("to-ov"); if (ov) { ov.classList.add("out"); setTimeout(() => ov.remove(), 300); }
   if (!SND.muted) sWhistle(0, 0.35); liveDom();
 }
 document.addEventListener("click", e => { const b = e.target.closest("[data-tmo]"); if (b) tmPick(b.dataset.tmo); });
