@@ -1852,6 +1852,84 @@ button,[data-go],[data-act]{touch-action:manipulation}
 .inst-ol{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:8px;color:#E8EDF2;font-size:15px}
 .wn .sm{color:#AAB6C2;margin:0}
 .wn-ov{z-index:520}
+/* ===== Nueva carrera ===== */
+.ng{min-height:100vh;display:flex;flex-direction:column;padding:0 32px 28px;position:relative}
+.ng-h{display:flex;align-items:center;gap:26px;height:74px;flex:none}
+.ng-logo{font-family:"Barlow Condensed",sans-serif;font-size:30px;font-weight:700;letter-spacing:.03em;color:#fff}.ng-logo b{background:var(--accent);color:var(--accent-ink);padding:0 .22em;margin-left:4px;clip-path:polygon(8% 0,100% 0,92% 100%,0 100%)}
+.ng-prog{display:flex;gap:3px}
+.ng-p{display:flex;align-items:center;gap:8px;border:0;background:rgba(255,255,255,.06);color:#8E9BA8;font-family:"Barlow Condensed",sans-serif;font-size:17px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;padding:8px 16px 8px 10px;clip-path:polygon(0 0,calc(100% - 10px) 0,100% 50%,calc(100% - 10px) 100%,0 100%)}
+.ng-p span{width:22px;height:22px;display:grid;place-items:center;background:rgba(255,255,255,.1);font-size:13px}
+.ng-p.on{background:var(--accent);color:var(--accent-ink)}.ng-p.on span{background:rgba(0,0,0,.2)}
+.ng-p.done{background:rgba(255,255,255,.14);color:#fff;cursor:pointer}.ng-p.done span{background:var(--accent);color:var(--accent-ink)}
+.ng-x{margin-left:auto}
+.ng-b{flex:1;display:flex;flex-direction:column;min-height:0}
+.ng-q h2{font-family:"Barlow Condensed",sans-serif;font-size:42px;text-transform:uppercase;margin:4px 0 2px;line-height:1}.ng-q p{margin:0 0 14px;color:#B9C4CF}
+.ng-k{display:block;font-size:11.5px;font-weight:800;letter-spacing:.12em;color:#AAB6C2;margin:16px 0 7px}
+/* partidas */
+.ng-slots{flex:1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:stretch;max-height:520px;margin-top:20px}
+.ngs{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:26px;background:#F3F5F8;color:#13202D;border:0;text-align:center;overflow:hidden;font:inherit}
+.ngs::before{content:"";position:absolute;left:0;right:0;top:0;height:8px;background:var(--k1)}
+.ngs-n{position:absolute;top:20px;left:22px;font-size:12px;font-weight:800;letter-spacing:.14em;color:#6B7A89}
+.ngs b{font-family:"Barlow Condensed",sans-serif;font-size:32px;text-transform:uppercase;line-height:1}
+.ngs .sm{color:#4A5A6A}
+.ngs-l{display:flex;gap:16px}.ngs-l .link{color:#4A5A6A}
+.ngs.empty{background:rgba(255,255,255,.04);color:#fff;border:2px dashed rgba(255,255,255,.18);cursor:pointer;transition:border-color .15s,background .15s}
+.ngs.empty::before{display:none}.ngs.empty .ngs-n{color:#8E9BA8}.ngs.empty .sm{color:#AAB6C2}
+.ngs.empty:hover{border-color:var(--accent);background:rgba(var(--accent-rgb),.08)}
+.ngs-plus{width:80px;height:80px;display:grid;place-items:center;background:var(--accent);color:var(--accent-ink);font-size:52px;font-weight:300;line-height:1}
+.ng-imp{margin-top:16px}
+/* entrenador */
+.ng-two{flex:1;display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:32px;align-items:start}
+.ng-row{display:grid;grid-template-columns:1.4fr 1fr 90px;gap:12px}
+.ng-row label{display:flex;flex-direction:column;gap:5px;font-size:12px;font-weight:700;color:#AAB6C2}
+.ng-row .sel{height:44px;font-size:16px}
+.ng-opts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.ng-o{display:flex;flex-direction:column;gap:3px;text-align:left;padding:10px 12px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);color:#E8EDF2;font:inherit;cursor:pointer}
+.ng-o b{font-family:"Barlow Condensed",sans-serif;font-size:18px;font-weight:600}.ng-o span{font-size:12px;color:#AAB6C2;line-height:1.3}
+.ng-o:hover{border-color:rgba(255,255,255,.3)}
+.ng-o.on{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}.ng-o.on span{color:var(--accent-ink);opacity:.8}
+.ng-side{display:flex;flex-direction:column;gap:16px;position:sticky;top:10px}
+.ng-side .btn,.ng-det .btn{width:100%}
+/* tarjeta del DT */
+.ngc{position:relative;display:flex;flex-direction:column;align-items:center;padding:18px 20px 20px;background:linear-gradient(160deg,color-mix(in srgb,var(--k1) 85%,#fff 15%),color-mix(in srgb,var(--k1) 60%,#000 40%));background-color:var(--k1);color:#fff;clip-path:polygon(0 0,100% 0,100% 88%,50% 100%,0 88%);padding-bottom:48px;animation:luIn .4s ease-out}
+.ngc-top{align-self:stretch;display:flex;justify-content:space-between;align-items:flex-start}
+.ngc-rep{display:flex;flex-direction:column;align-items:center;font-family:"Barlow Condensed",sans-serif;font-size:54px;font-weight:700;line-height:.9;text-shadow:0 2px 8px rgba(0,0,0,.3)}.ngc-rep small{font-size:14px;letter-spacing:.14em}
+.ngc-crest svg{width:54px;height:54px}.ngc-crest>svg:not(.crest){fill:none;stroke:#fff;stroke-width:1.8}
+.ngc-face{width:150px;height:150px;margin-top:-20px}.ngc-face svg{width:100%;height:100%}
+.ngc-n{font-family:"Barlow Condensed",sans-serif;font-size:30px;text-transform:uppercase;text-align:center;line-height:1;text-shadow:0 2px 8px rgba(0,0,0,.35)}
+.ngc-s{font-size:13px;opacity:.9;margin-top:4px}
+.ngc-kv{align-self:stretch;display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin-top:12px;padding-top:12px;border-top:1px solid rgba(255,255,255,.35);font-size:13px}.ngc-kv span{opacity:.8}.ngc-kv b{text-align:right}
+/* ligas */
+.ng-lgs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
+.ngl{display:flex;flex-direction:column;gap:5px;text-align:left;padding:12px;background:#F3F5F8;color:#13202D;border:0;font:inherit;cursor:pointer;transition:transform .12s,box-shadow .12s}
+.ngl:hover{transform:translateY(-2px);box-shadow:inset 0 -4px 0 var(--accent)}
+.ngl-c{font-size:10.5px;font-weight:800;letter-spacing:.1em;color:#6B7A89}
+.ngl b{font-family:"Barlow Condensed",sans-serif;font-size:19px;line-height:1.05;min-height:40px}
+.ngl-cr{display:flex;gap:3px}
+.ngl-lv{height:4px;background:#E1E6EC}.ngl-lv i{display:block;height:4px;background:var(--accent)}
+/* clubes */
+.ng-two.club{grid-template-columns:minmax(0,1fr) 380px}
+.ng-cls{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.ngcl{display:grid;grid-template-columns:36px 1fr;grid-template-rows:auto auto;column-gap:10px;align-items:center;text-align:left;padding:8px 10px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);border-left:4px solid var(--k1);color:#E8EDF2;font:inherit;cursor:pointer}
+.ngcl svg{grid-row:1/3}.ngcl b{font-size:14px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ngcl .st{font-size:11px;color:#F5C542}
+.ngcl.on{background:#F3F5F8;color:#13202D;border-color:#F3F5F8;border-left-color:var(--k1)}
+.ng-det{background:#F3F5F8;color:#13202D;padding:20px;border-top:8px solid var(--k1);display:flex;flex-direction:column;gap:6px;animation:luIn .3s ease-out}
+.ngd-h{display:flex;align-items:center;gap:14px}.ngd-h div{display:flex;flex-direction:column;gap:3px}.ngd-h b{font-family:"Barlow Condensed",sans-serif;font-size:30px;line-height:1;text-transform:uppercase}.ngd-h span{font-size:13px;color:#4A5A6A}.ngd-h .st{color:#E0A800}
+.ngd-kv{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:12px 0 2px;font-size:14px}.ngd-kv span{color:#6B7A89}.ngd-kv b{text-align:right}
+.ng-det .ng-k{color:#6B7A89;margin-top:10px}
+.ngd-pl{display:flex;flex-direction:column;gap:2px;margin-bottom:12px}.ngd-pl>span{display:grid;grid-template-columns:30px 1fr 30px 30px;gap:8px;align-items:center;font-size:14px;padding:2px 0;border-bottom:1px solid #E1E6EC}.ngd-pl i{font-style:normal;font-size:12px;font-weight:700;color:#6B7A89}.ngd-pl em{font-style:normal;font-family:"Barlow Condensed",sans-serif;font-size:20px;font-weight:700;text-align:right}
+/* firma */
+.ng-sign{flex:1;display:flex;align-items:center;justify-content:center;gap:40px}
+.ng-sign .ngc{width:320px}
+.ngsg-doc{width:min(520px,90vw);background:#F7F4EC;color:#13202D;padding:26px 30px;border-top:8px solid var(--k1);box-shadow:0 20px 60px rgba(0,0,0,.5);transform:rotate(-1deg);animation:luIn .4s ease-out}
+.ngsg-doc .ng-k{color:#6B7A89;margin-top:0}
+.ngsg-h{display:flex;align-items:center;gap:14px;margin:6px 0 4px}.ngsg-h b{display:block;font-family:"Barlow Condensed",sans-serif;font-size:34px;text-transform:uppercase;line-height:1}.ngsg-h span{font-size:13px;color:#4A5A6A}
+.ng-warn{background:#FDECEC;color:#8A1C1C;padding:8px 10px;font-size:13px;font-weight:600}
+.ngsg-go{width:100%;margin-top:16px}
+@media (max-width:1100px){.ng-lgs{grid-template-columns:repeat(4,minmax(0,1fr))}.ng-cls{grid-template-columns:repeat(3,minmax(0,1fr))}.ng-opts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:860px){.ng{padding:0 14px 20px}.ng-h{flex-wrap:wrap;height:auto;padding:12px 0;gap:10px}.ng-two,.ng-two.club{grid-template-columns:1fr}.ng-side{position:static}.ng-slots{grid-template-columns:1fr;max-height:none}.ng-sign{flex-direction:column}.ng-lgs{grid-template-columns:repeat(2,minmax(0,1fr))}.ng-cls{grid-template-columns:repeat(2,minmax(0,1fr))}.ng-row{grid-template-columns:1fr 1fr}.ng-p{font-size:14px;padding:6px 12px 6px 8px}}
+.ng{width:100%;box-sizing:border-box;max-width:1600px;margin:0 auto}
+@media (min-width:600px) and (max-width:860px){.ng-lgs{grid-template-columns:repeat(3,minmax(0,1fr))}.ng-cls{grid-template-columns:repeat(3,minmax(0,1fr))}}
 
 </style>
 </head>
@@ -2915,7 +2993,14 @@ function newGame(ci) {
   cupsInit();
   dayEvents();
   save();
+  if (UI.ngCoach) { applyNewCoach(UI.ngCoach); UI.ngCoach = null; UI.ng = null; UI.newFlow = false; UI.press = { kind: "presentacion" }; UI.view = "press"; save(); render(); scrollTop(); return; }
   UI.cs = null; UI.newFlow = true; UI.view = "coachsetup"; render();
+}
+function applyNewCoach(c) {
+  const name = (c.name || "").trim() || "Entrenador sin nombre";
+  G.coachP = { name, nat: c.nat, age: c.age, since: G.season, style: c.style, spec: c.spec, path: c.path, rep: COACH_PATHS[c.path][1], repLog: [] };
+  G.conf = clampN(Math.round(50 + G.coachP.rep * 0.3), 40, 80);
+  { const st = COACH_STYLES[c.style][2]; if (st.ritmo) G.tac.ritmo = st.ritmo; if (st.def) G.tac.def = st.def[0]; }
 }
 // después de migrar, se completan los datos que falten (partidas que vienen de versiones viejas)
 function migrate(s) {
@@ -4776,7 +4861,7 @@ const TOPTABS = [
 function tabOf(v) { if (["prematch", "live", "press"].includes(v)) return "tactica"; if (["meet"].includes(v)) return "plantel"; const t = TOPTABS.find(t => t.hub === v || t.items.some(([k]) => k === v)); return t ? t.k : "central"; }
 function tabBadge(t) { return t.items.reduce((a, [k]) => a + (navBadge(k) ? 1 : 0), 0) + (t.k === "central" && unread() ? 1 : 0); }
 function topHeader(v) {
-  if (v === "live") return "";
+  if (v === "live" || (v === "press" && UI.press && UI.press.kind === "presentacion")) return "";
   const L = LEAGUES[myLg()], lg = G.S.leagues[myLg()], pos = myPos(), cp = G.coachP, tk = tabOf(v), T = TOPTABS.find(t => t.k === tk);
   const rep = cp ? Math.round(cp.rep) : null, items = T.items.filter(([k]) => (k !== "match" || G.last) && (k !== "end" || G.ended) && (k !== "pre" || preOn()) && (k !== "cl" || G.cl));
   return `<header class="th">
@@ -6568,32 +6653,79 @@ function vEnd() {
   <p class="muted sm">Las segundas divisiones no tienen descensos todavía porque no cargamos las terceras.</p>`;
 }
 
-// ---------- PANTALLA DE INICIO ----------
+// ---------- PANTALLA DE INICIO: partidas y nueva carrera en cuatro pasos ----------
+const NG_STEPS = [["coach", "Tu entrenador"], ["league", "La liga"], ["club", "El club"], ["sign", "La firma"]];
+function ngLeagueClubs(id) { return DB.clubs.map((x, i) => i).filter(i => DB.clubs[i].l === id && ROSTER[i] && ROSTER[i].length).sort((a, b) => strength(b) - strength(a)); }
+function ngExpect(ci) {
+  const ids = ngLeagueClubs(DB.clubs[ci].l), r = ids.indexOf(ci) + 1, n = ids.length;
+  if (r === 1) return ["Salir campeón", "Difícil: todos te quieren ganar", 5];
+  if (r <= 3) return ["Pelear el campeonato", "Exigente", 4];
+  if (r <= Math.ceil(n / 2)) return ["Terminar en la mitad de arriba", "Accesible", 3];
+  if (r <= n - 3) return ["Mantener la categoría con tranquilidad", "Para crecer de a poco", 2];
+  return ["Salvarse del descenso", "Difícil: plantel corto", 4];
+}
+function ngCoachCard(c, ci) {
+  const rep = COACH_PATHS[c.path][1], nat = (COACH_NATS.find(([k]) => k === c.nat) || [, ""])[1], col = ci != null ? clubColors(ci) : ["#FF8A3D", "#1A0E05"];
+  return `<div class="ngc" style="--k1:${col[0]};--k2:${col[1]}"><div class="ngc-top"><span class="ngc-rep">${rep}<small>REP</small></span><span class="ngc-crest">${ci != null ? badge(ci, 54) : `<svg viewBox="0 0 24 24"><path d="M8 4h8v3H8zM6 6h12v15H6zM9 11h6M9 15h4"/></svg>`}</span></div>
+    <div class="ngc-face"><svg viewBox="0 0 120 120"><circle cx="60" cy="44" r="24" fill="#E9C9A8"/><path d="M36 42c2-18 14-26 24-26s22 8 24 26c-6-8-14-12-24-12s-18 4-24 12z" fill="#3B2A1E"/><path d="M14 120c4-30 22-44 46-44s42 14 46 44z" fill="#1D2834"/><path d="M48 78l12 16 12-16" fill="#F3F5F8"/><path d="M60 94l-5 26h10z" fill="var(--k1)"/></svg></div>
+    <b class="ngc-n">${esc((c.name || "").trim() || "Tu nombre")}</b><span class="ngc-s">${esc(nat)} · ${c.age} años · ${repLevel(rep)}</span>
+    <div class="ngc-kv"><span>Viene de</span><b>${COACH_PATHS[c.path][0]}</b><span>Estilo</span><b>${COACH_STYLES[c.style][0]}</b><span>Especialidad</span><b>${COACH_SPECS[c.spec][0]}</b></div></div>`;
+}
+function ngProgress(step) { const k = NG_STEPS.findIndex(x => x[0] === step); return `<div class="ng-prog">${NG_STEPS.map(([id, t], i) => `<button class="ng-p ${i < k ? "done" : i === k ? "on" : ""}" ${i < k ? `data-ng="${id}"` : "disabled"}><span>${i < k ? "✓" : i + 1}</span>${t}</button>`).join("")}</div>`; }
 function renderStart() {
   if (DB.clubs.some((c, i) => LG_BASE[c.l] != null && (!ROSTER[i] || ROSTER[i].length < 10))) populateEmptyClubs({ add: [], pot: {} });
-  const slots = [1, 2, 3].map(n => ({ n, s: load(n) })), any = slots.some(x => x.s), lgId = UI.pickLeague;
-  if (!any && UI.newSlot == null) UI.newSlot = 1;
-  const slotHTML = `<div class="slots">${slots.map(({ n, s }) => s ? `<div class="card slot">${badge(s.myClub, 46)}<div class="slot-t"><span class="kicker">RANURA ${n}</span><b>${esc(DB.clubs[s.myClub].n)}</b><span class="muted sm">Temporada ${seasonLabel(s.season)}${s.history && s.history.length ? ` · ${s.history.length} ${s.history.length === 1 ? "temporada jugada" : "temporadas jugadas"}` : ""}</span></div><div class="slot-b"><button class="btn" data-sv="${n}" data-svact="resume">Continuar</button><button class="link sm" data-sv="${n}" data-svact="export">Exportar</button><button class="link sm bad" data-sv="${n}" data-svact="del">Borrar</button></div></div>`
-    : `<button class="card slot empty ${UI.newSlot === n ? "on" : ""}" data-sv="${n}" data-svact="new"><span class="kicker">RANURA ${n}</span><b>+ Nueva partida</b><span class="muted sm">Libre</span></button>`).join("")}</div>
-    <div class="imp"><label class="btn ghost sm">Importar partida desde archivo<input type="file" id="imp-file" accept=".json,application/json" hidden></label></div>`;
-  if (UI.newSlot == null) { $app().innerHTML = `${BGFX}<div class="start"><div class="logo">HANDBALL <b>DT</b></div><p class="muted">Elegí una partida guardada o empezá una nueva en una ranura libre.</p>${slotHTML}</div>${UI.modal ? modalHTML() : ""}`; return; }
-  let content;
-  if (!lgId) {
-    const byC = {};
-    for (const id in LEAGUES) (byC[LEAGUES[id].country] = byC[LEAGUES[id].country] || []).push(id);
-    content = `<h2>Elegí una liga</h2>${Object.entries(byC).map(([c, ids]) => `<div class="country"><span class="kicker">${esc(c.toUpperCase())}</span><div class="cards">${ids.map(id => {
-      const cl = DB.clubs.map((x, i) => i).filter(i => DB.clubs[i].l === id).sort((a, b) => strength(b) - strength(a));
-      return `<button class="lgcard" data-pick="${id}"><span class="lg-div">${LEAGUES[id].div}.ª DIVISIÓN</span><b>${esc(LEAGUES[id].name)}</b><span class="lg-crests">${cl.slice(0, 6).map(c => badge(c, 22)).join("")}</span><span class="muted sm">${cl.length} clubes · favorito: ${esc(DB.clubs[cl[0]].n)}</span></button>`;
-    }).join("")}</div></div>`).join("")}`;
-  } else {
-    const cl = DB.clubs.map((x, i) => i).filter(i => DB.clubs[i].l === lgId).sort((a, b) => strength(b) - strength(a));
-    content = `<button class="link" data-pick="">‹ Volver a las ligas</button><h2>${esc(LEAGUES[lgId].name)} · elegí tu club</h2>
-    <div class="clublist">${cl.map(ci => `<button class="clubrow" data-club="${ci}">${badge(ci, 40)}<span class="cn"><b>${esc(club(ci).n)}</b><span class="muted sm">${esc(club(ci).c || LEAGUES[lgId].country)}${club(ci).s ? " · " + esc(club(ci).s) : ""}</span></span><span class="st">${stars(club(ci).v)}</span><span class="sm muted">Media ${R(strength(ci))}</span></button>`).join("")}</div>`;
+  const slots = [1, 2, 3].map(n => ({ n, s: load(n) })), any = slots.some(x => x.s);
+  UI.ng = UI.ng || { step: any ? "slots" : "coach" };
+  if (UI.newSlot == null && UI.ng.step !== "slots") UI.newSlot = (slots.find(x => !x.s) || slots[0]).n;
+  const c = UI.cs || (UI.cs = { name: "", nat: "ARG", age: 35, path: "formativas", style: "equilibrado", spec: "tactico" }), st = UI.ng.step;
+  const head = `<header class="ng-h"><span class="ng-logo">HANDBALL <b>DT</b></span>${st !== "slots" ? ngProgress(st) : ""}${st !== "slots" && any ? `<button class="link sm ng-x" data-ng="slots">Volver a las partidas</button>` : ""}</header>`;
+  let body = "";
+  if (st === "slots") {
+    body = `<div class="ng-slots">${slots.map(({ n, s: sv }) => sv ? `<div class="ngs" style="--k1:${clubColors(sv.myClub)[0]}"><span class="ngs-n">PARTIDA ${n}</span><span class="ngs-cr">${badge(sv.myClub, 84)}</span><b>${esc(DB.clubs[sv.myClub].n)}</b><span class="sm">${sv.coachP ? esc(sv.coachP.name) + " · " : ""}Temporada ${seasonLabel(sv.season)}</span><button class="btn" data-sv="${n}" data-svact="resume">Continuar</button><div class="ngs-l"><button class="link sm" data-sv="${n}" data-svact="export">Exportar</button><button class="link sm" data-sv="${n}" data-svact="del">Borrar</button></div></div>`
+      : `<button class="ngs empty" data-ngnew="${n}"><span class="ngs-n">PARTIDA ${n}</span><span class="ngs-plus">+</span><b>Nueva carrera</b><span class="sm">Elegí club y arrancá de cero</span></button>`).join("")}</div>
+      <div class="ng-imp"><label class="btn ghost">Importar partida desde archivo<input type="file" id="imp-file" accept=".json,application/json" hidden></label></div>`;
+  } else if (st === "coach") {
+    const ch = (key, map, sub) => `<div class="ng-opts">${Object.entries(map).map(([k, v]) => `<button class="ng-o ${c[key] === k ? "on" : ""}" data-cs="${key}" data-val="${k}"><b>${v[0]}</b><span>${sub ? sub(k, v) : typeof v[1] === "string" ? v[1] : ""}</span></button>`).join("")}</div>`;
+    body = `<div class="ng-two"><div class="ng-form">
+      <div class="ng-q"><h2>¿Quién es el nuevo DT?</h2><p>Así te van a nombrar la prensa, el plantel y los otros clubes.</p></div>
+      <div class="ng-row"><label>Nombre y apellido<input id="cs-name" class="sel" maxlength="40" value="${esc(c.name)}" placeholder="Emiliano Molaro" autocomplete="off"></label><label>Nacionalidad<select id="cs-nat" class="sel">${COACH_NATS.map(([k, n]) => `<option value="${k}" ${c.nat === k ? "selected" : ""}>${n}</option>`).join("")}</select></label><label class="ng-age">Edad<input id="cs-age" class="sel" type="number" min="25" max="75" value="${c.age}"></label></div>
+      <span class="ng-k">DE DÓNDE VENÍS · define tu reputación inicial</span>${ch("path", COACH_PATHS, (k, v) => `Reputación ${v[1]}`)}
+      <span class="ng-k">TU ESTILO · si la táctica va con tu estilo, el equipo rinde más</span>${ch("style", COACH_STYLES)}
+      <span class="ng-k">TU ESPECIALIDAD</span>${ch("spec", COACH_SPECS)}
+    </div><div class="ng-side">${ngCoachCard(c, null)}<button class="btn big" data-ng="league">Elegir la liga ›</button></div></div>`;
+  } else if (st === "league") {
+    const ids = Object.keys(LEAGUES).filter(id => ngLeagueClubs(id).length);
+    body = `<div class="ng-q"><h2>¿Dónde querés dirigir?</h2><p>${ids.length} ligas. Las de primera tienen descensos; las de segunda, ascensos.</p></div>
+      <div class="ng-lgs">${ids.map(id => { const L = LEAGUES[id], cl = ngLeagueClubs(id), lv = Math.round(cl.slice(0, 6).reduce((a, x) => a + strength(x), 0) / Math.min(6, cl.length)); return `<button class="ngl ${UI.ng.lg === id ? "on" : ""}" data-nglg="${id}"><span class="ngl-c">${esc(L.country.toUpperCase())}${L.div > 1 ? ` · ${L.div}.ª` : ""}</span><b>${esc(L.name)}</b><span class="ngl-cr">${cl.slice(0, 4).map(x => badge(x, 22)).join("")}</span><span class="ngl-lv"><i style="width:${clampN((R(lv) - 45) * 2.2, 8, 100)}%"></i></span></button>`; }).join("")}</div>`;
+  } else if (st === "club") {
+    const id = UI.ng.lg, cl = ngLeagueClubs(id), sel = UI.ng.ci != null && cl.includes(UI.ng.ci) ? UI.ng.ci : cl[Math.floor(cl.length / 2)];
+    UI.ng.ci = sel; const ex = ngExpect(sel), top = ROSTER[sel].slice().sort((a, b) => P(b)[3] - P(a)[3]).slice(0, 4), [k1] = clubColors(sel);
+    body = `<div class="ng-two club"><div><div class="ng-q"><h2>${esc(LEAGUES[id].name)}</h2><p>Elegí tu club. Arriba, los más fuertes.</p></div>
+      <div class="ng-cls">${cl.map(ci => `<button class="ngcl ${ci === sel ? "on" : ""}" data-ngclub="${ci}" style="--k1:${clubColors(ci)[0]}">${badge(ci, 36)}<b>${esc(club(ci).n)}</b><span class="st">${stars(club(ci).v)}</span></button>`).join("")}</div></div>
+      <aside class="ng-det" style="--k1:${k1}"><div class="ngd-h">${badge(sel, 92)}<div><b>${esc(club(sel).n)}</b><span>${esc(club(sel).c || LEAGUES[id].country)} · media ${R(strength(sel))}</span><span class="st">${stars(club(sel).v)}</span></div></div>
+        <div class="ngd-kv"><span>La directiva te pide</span><b>${ex[0]}</b><span>Dificultad</span><b>${ex[1]}</b></div>
+        <span class="ng-k">LAS FIGURAS</span><div class="ngd-pl">${top.map(pid => `<span>${jerseySVG(pid, 30)}<b>${esc(P(pid)[0])}</b><i>${P(pid)[2]}</i><em>${R(P(pid)[3])}</em></span>`).join("")}</div>
+        <button class="btn big" data-ng="sign">Elegir ${esc(club(sel).n)} ›</button></aside></div>`;
+  } else if (st === "sign") {
+    const ci = UI.ng.ci, ex = ngExpect(ci), occ = load(UI.newSlot);
+    body = `<div class="ng-sign" style="--k1:${clubColors(ci)[0]}"><div class="ngsg-doc"><span class="ng-k">CONTRATO DE DIRECTOR TÉCNICO</span><div class="ngsg-h">${badge(ci, 70)}<div><b>${esc(club(ci).n)}</b><span>${esc(LEAGUES[DB.clubs[ci].l].name)}</span></div></div>
+      <div class="ngd-kv"><span>Entrenador</span><b>${esc((c.name || "").trim() || "Entrenador sin nombre")}</b><span>Duración</span><b>Hasta ${seasonLabel(START_YEAR + 1)}</b><span>Objetivo</span><b>${ex[0]}</b><span>Primer día</span><b>Arranca la pretemporada</b></div>
+      ${occ ? `<p class="ng-warn">Ojo: en la partida ${UI.newSlot} hay una carrera guardada con ${esc(DB.clubs[occ.myClub].n)} y se va a borrar.</p>` : ""}
+      <button class="btn big ngsg-go" data-ngsign="${ci}">Firmar el contrato</button></div>${ngCoachCard(c, ci)}</div>`;
   }
-  $app().innerHTML = `${BGFX}<div class="start"><div class="logo">HANDBALL <b>DT</b></div><p class="muted">Elegí un club, firmá el contrato y hacete cargo del equipo día por día.</p>
-  ${slotHTML}<p class="kicker" style="margin-top:22px">NUEVA PARTIDA EN LA RANURA ${UI.newSlot}</p>
-  ${content}</div>${UI.modal ? modalHTML() : ""}`;
+  $app().innerHTML = `${BGFX}<div class="ng ngst-${st}">${head}<div class="ng-b">${body}</div></div>${UI.modal ? modalHTML() : ""}`;
 }
+document.addEventListener("input", e => { if (!UI.cs || G) return; if (e.target.id === "cs-name") { UI.cs.name = e.target.value; const n = document.querySelector(".ngc-n"); if (n) n.textContent = e.target.value.trim() || "Tu nombre"; } if (e.target.id === "cs-age") UI.cs.age = clampN(+e.target.value || 35, 25, 75); });
+document.addEventListener("change", e => { if (!UI.cs || G) return; if (e.target.id === "cs-nat") { UI.cs.nat = e.target.value; render(); } if (e.target.id === "cs-age") render(); });
+document.addEventListener("click", e => {
+  if (G) return; const b = e.target.closest("[data-ng],[data-ngnew],[data-nglg],[data-ngclub],[data-ngsign]"); if (!b) return; const d = b.dataset; UI.ng = UI.ng || {};
+  if (d.ngnew) { UI.newSlot = +d.ngnew; UI.ng = { step: "coach" }; }
+  else if (d.nglg) { UI.ng.lg = d.nglg; UI.ng.ci = null; UI.ng.step = "club"; }
+  else if (d.ngclub) UI.ng.ci = +d.ngclub;
+  else if (d.ngsign) { const ci = +d.ngsign, n = UI.newSlot || SLOT; UI.ngCoach = { ...UI.cs }; flushSave(); SLOT = n; UI.newSlot = null; UI.pickLeague = null; newGame(ci); return; }
+  else if (d.ng) { if (d.ng === "league" && document.getElementById("cs-name")) readCoachForm(); if (d.ng === "slots") UI.newSlot = null; UI.ng.step = d.ng; }
+  render(); scrollTop();
+});
 
 // ---------- modal ----------
 function modalHTML() {
@@ -6996,8 +7128,9 @@ function lockerEnd(skipped) {
 }
 document.addEventListener("click", e => { const b = e.target.closest("[data-lr]"); if (b) lockerPick(b.dataset.lr, b.dataset.i); });
 // ---------- MEJORAS Y ACTUALIZACIONES ----------
-const GAME_VER = "2.4";
+const GAME_VER = "2.5";
 const CHANGELOG = [
+  ["2.5", "4 de diciembre de 2026", ["Arranque de carrera nuevo, en pantalla completa y en cuatro pasos: tu entrenador, la liga, el club y la firma del contrato.", "Tarjeta de entrenador que se arma mientras elegís, y ficha de cada club con lo que pide la directiva, la dificultad y sus figuras.", "Pantalla de partidas más clara, con el escudo y la temporada de cada carrera.", "La presentación como DT se ve sin el menú del juego atrás."]],
   ["2.4", "3 de diciembre de 2026", ["Vestuario en el entretiempo: los jugadores se van por el túnel y das una charla en tres partes. Al final, un jugador te plantea algo: que está cansado, que le den la pelota o que quiere entrar.", "Mapa de cómo se juega, con tu primera semana paso a paso y un recorrido guiado.", "Esta pantalla, para ver qué cambió en cada versión.", "Botón «Instalar en este aparato» en la pantalla de entrada del juego."]],
   ["2.3", "3 de diciembre de 2026", ["Sonido de cancha nuevo: tribuna que crece con los goles, silbato de árbitro y bocina más suave.", "En el segundo tiempo los equipos cambian de arco, y los zurdos juegan siempre por la derecha.", "El color del club ya no se pierde al salir y volver a entrar.", "Noticias más prolijas: el equipo ideal muestra las atajadas reales.", "Botones más ágiles y pantallas que cargan más rápido."]],
   ["2.2", "2 de diciembre de 2026", ["Presentación al abrir el juego.", "Copia de respaldo del día anterior y pantalla de rescate si algo se traba.", "Tu semana en el Inicio, con cada día pintado según lo que se entrena.", "Letras más claras sobre fondo oscuro."]],
