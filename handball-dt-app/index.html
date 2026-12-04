@@ -1847,6 +1847,11 @@ button,[data-go],[data-act]{touch-action:manipulation}
 .tour-card .kicker{color:#4A5A6A}.tour-b{display:flex;align-items:center;gap:12px;margin-top:4px}.tour-b .link{color:#4A5A6A}
 .gz p{min-height:0}.gz{padding:12px}.gp{padding:10px}
 .gp b{font-size:17px}.gz-row{margin-top:8px}
+.sp-inst{margin-top:4px;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.08);color:#fff;font-family:"Barlow Condensed",sans-serif;font-size:18px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;padding:8px 18px;cursor:pointer}
+.sp-inst:hover{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.inst-ol{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:8px;color:#E8EDF2;font-size:15px}
+.wn .sm{color:#AAB6C2;margin:0}
+.wn-ov{z-index:520}
 
 </style>
 </head>
@@ -6993,7 +6998,7 @@ document.addEventListener("click", e => { const b = e.target.closest("[data-lr]"
 // ---------- MEJORAS Y ACTUALIZACIONES ----------
 const GAME_VER = "2.4";
 const CHANGELOG = [
-  ["2.4", "3 de diciembre de 2026", ["Vestuario en el entretiempo: los jugadores se van por el túnel y das una charla en tres partes. Al final, un jugador te plantea algo: que está cansado, que le den la pelota o que quiere entrar.", "Mapa de cómo se juega, con tu primera semana paso a paso y un recorrido guiado.", "Esta pantalla, para ver qué cambió en cada versión."]],
+  ["2.4", "3 de diciembre de 2026", ["Vestuario en el entretiempo: los jugadores se van por el túnel y das una charla en tres partes. Al final, un jugador te plantea algo: que está cansado, que le den la pelota o que quiere entrar.", "Mapa de cómo se juega, con tu primera semana paso a paso y un recorrido guiado.", "Esta pantalla, para ver qué cambió en cada versión.", "Botón «Instalar en este aparato» en la pantalla de entrada del juego."]],
   ["2.3", "3 de diciembre de 2026", ["Sonido de cancha nuevo: tribuna que crece con los goles, silbato de árbitro y bocina más suave.", "En el segundo tiempo los equipos cambian de arco, y los zurdos juegan siempre por la derecha.", "El color del club ya no se pierde al salir y volver a entrar.", "Noticias más prolijas: el equipo ideal muestra las atajadas reales.", "Botones más ágiles y pantallas que cargan más rápido."]],
   ["2.2", "2 de diciembre de 2026", ["Presentación al abrir el juego.", "Copia de respaldo del día anterior y pantalla de rescate si algo se traba.", "Tu semana en el Inicio, con cada día pintado según lo que se entrena.", "Letras más claras sobre fondo oscuro."]],
   ["2.1", "2 de diciembre de 2026", ["Pestañas arriba con mosaicos, como en el FIFA.", "Camisetas con número y escudos con formas distintas.", "Pisos de taraflex con el color de cada club.", "Presentación antes de cada partido con la ficha de TV de los dos planteles.", "Todo el juego toma los colores de tu club, y azul noche en semana de Champions."]],
@@ -7089,16 +7094,30 @@ function splashHTML() {
       <div class="sp-title"><span>HANDBALL</span><b>DT</b></div>
       <div class="sp-sub">Manager de handball</div>
     </div>
-    <div class="sp-foot">${ci != null ? `<span class="sp-last">${badge(ci, 28)}<span>Seguís con <b>${esc(DB.clubs[ci].n)}</b> · ${seasonLabel(s.season)}</span></span>` : ""}<button class="sp-go" data-act="spgo">Tocá para empezar</button></div>
+    <div class="sp-foot">${ci != null ? `<span class="sp-last">${badge(ci, 28)}<span>Seguís con <b>${esc(DB.clubs[ci].n)}</b> · ${seasonLabel(s.season)}</span></span>` : ""}<button class="sp-go" data-act="spgo">Tocá para empezar</button>${installBtnHTML()}</div>
   </div>`;
+}
+// ---------- instalar el juego en el aparato ----------
+let BIP = null;
+const isIOS = () => /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+const isStandalone = () => matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
+function installBtnHTML() { if (isStandalone()) return ""; return `<button class="sp-inst" data-act="install" ${BIP || isIOS() ? "" : "hidden"}>Instalar en este aparato</button>`; }
+addEventListener("beforeinstallprompt", e => { e.preventDefault(); BIP = e; document.querySelectorAll("[data-act=install]").forEach(b => b.hidden = false); });
+addEventListener("appinstalled", () => { BIP = null; document.querySelectorAll("[data-act=install]").forEach(b => b.hidden = true); toast("Listo: Handball DT quedó instalado. Ya lo podés abrir desde el inicio de tu aparato."); });
+function doInstall() {
+  if (BIP) { BIP.prompt(); BIP.userChoice.finally(() => { BIP = null; }); return; }
+  const d = document.createElement("div"); d.className = "wn-ov"; d.id = "wn-ov";
+  d.innerHTML = isIOS() ? `<div class="wn"><span class="kicker">INSTALAR EN IPAD O IPHONE</span><b class="wn-t">Dos toques en Safari</b><ol class="inst-ol"><li>Tocá el botón <b>Compartir</b> (el cuadradito con la flecha para arriba).</li><li>Elegí <b>Agregar a inicio</b> y después <b>Agregar</b>.</li></ol><p class="sm">Tiene que ser desde Safari. Si lo abriste desde WhatsApp, tocá los tres puntitos y elegí «Abrir en Safari».</p><div class="wn-b"><button class="btn" data-act="wnok">Entendido</button></div></div>`
+    : `<div class="wn"><span class="kicker">INSTALAR</span><b class="wn-t">Desde el menú del navegador</b><ol class="inst-ol"><li>Tocá el menú <b>⋮</b> de arriba a la derecha.</li><li>Elegí <b>Instalar app</b> o <b>Agregar a pantalla principal</b>.</li></ol><p class="sm">Si lo abriste desde WhatsApp, primero tocá los tres puntitos y elegí «Abrir en Chrome».</p><div class="wn-b"><button class="btn" data-act="wnok">Entendido</button></div></div>`;
+  document.body.appendChild(d);
 }
 function splashShow() { const d = document.createElement("div"); d.innerHTML = splashHTML(); document.body.appendChild(d.firstElementChild); }
 function splashGo() {
   const sp = document.getElementById("splash"); if (!sp || sp.classList.contains("out")) return;
   if (!SND.muted) { sWhoosh(0, 0.6, 0.3); sImpact(0.35, 0.5); sFanfare(0.55, 0.13); }
-  sp.classList.add("out"); setTimeout(() => { sp.remove(); whatsNew(); tourOffer(); }, 650);
+  sp.classList.add("out"); setTimeout(() => { sp.remove(); if (window.INSTALL_ASK) { window.INSTALL_ASK = false; doInstall(); return; } whatsNew(); tourOffer(); }, 650);
 }
-document.addEventListener("click", e => { if (e.target.closest("#splash")) splashGo(); });
+document.addEventListener("click", e => { if (e.target.closest("[data-act=install]")) { e.stopPropagation(); doInstall(); return; } if (e.target.closest("#splash")) splashGo(); }, true);
 document.addEventListener("keydown", e => { if (document.getElementById("splash") && (e.key === "Enter" || e.key === " ")) splashGo(); });
 
 // ---------- arranque ----------
@@ -7109,6 +7128,7 @@ document.addEventListener("keydown", e => { if (document.getElementById("splash"
   catch (e) { logErr("boot", e); const b = loadBak(); try { if (b && b.v) { G = migrate(b); trimSave(); UI.view = "home"; saveNow(); setTimeout(() => toast("La partida tenía un problema: abrí la copia del día anterior."), 1500); } else G = null; } catch (e2) { logErr("boot-bak", e2); G = null; } }
   render();
   if (!/[?&]nosplash/.test(location.search) && !window.NO_SPLASH) splashShow();
+  if (/[?&]instalar/.test(location.search) && !isStandalone()) { if (document.getElementById("splash")) window.INSTALL_ASK = true; else setTimeout(doInstall, 600); }
 })();
 
 </script>
