@@ -2642,6 +2642,7 @@ function crestSVG(ci, detail = true) {
   return `<defs><clipPath id="${id}"><path d="${S.i}"/></clipPath></defs>${ring}<g clip-path="url(#${id})">${field}<rect width="100" height="60" fill="#FFFFFF" opacity=".08"/></g><path d="${S.i}" fill="none" stroke="${GOLD}" stroke-width="2"/>${deco}`;
 }
 function badge(ci, size = 34) {
+  if (ci == null || ci < 0 || !DB.clubs[ci]) return `<svg class="crest" width="${size}" height="${Math.round(size * 1.2)}" viewBox="0 0 100 120" aria-hidden="true"><path d="M50 6 L90 20 V60 Q90 96 50 114 Q10 96 10 60 V20Z" fill="#3A4654" stroke="#9AA3AD" stroke-width="4"/><text x="50" y="72" text-anchor="middle" font-family="Barlow Condensed,sans-serif" font-weight="700" font-size="34" fill="#C9D2DB">LIB</text></svg>`;
   return `<svg class="crest" width="${size}" height="${Math.round(size * 1.2)}" viewBox="0 0 100 120" aria-hidden="true">${crestSVG(ci, size >= 40)}</svg>`;
 }
 function initials(name) {
@@ -3993,18 +3994,18 @@ function seasonAwards() {
 }
 const NEWS_KIND = { pase: ["PASE", "Pases"], dt: ["DT", "Entrenadores"], ideal: ["IDEAL", "Equipo ideal"], res: ["RESULTADO", "Resultados"], premio: ["PREMIO", "Premios"] };
 function vNews() {
-  const f = UI.newsF || "todas", mineOnly = !!UI.newsMine, list = (G.news || []).filter(x => (f === "todas" || x.kind === f) && (!mineOnly || x.lg === myLg() || x.c.includes(G.myClub)));
+  const f = UI.newsF || "todas", mineOnly = !!UI.newsMine, list = (G.news || []).filter(x => (f === "todas" || x.kind === f) && (!mineOnly || x.lg === myLg() || (x.c || []).includes(G.myClub)));
   G.newsSeen = (G.news || []).length ? G.news[0].id : 0;
   UI.apPer.news = 8; const PGn = pg("news", list, f + mineOnly);
   // agrupadas por día: Hoy, Ayer y la fecha
   let lastK = null, rows = "";
-  PGn.items.forEach(x => {
+  PGn.items.forEach(x => { try {
     const k = x.season + "-" + x.day;
     if (k !== lastK) { lastK = k; const dd = G.day - x.day, lbl = x.season !== G.season ? `Temporada ${seasonLabel(x.season)}` : dd === 0 ? "Hoy" : dd === 1 ? "Ayer" : fDateLong(dayDate(x.day)); rows += `<div class="nw-day">${lbl}</div>`; }
-    const mine = x.c.includes(G.myClub);
-    if (x.kind === "ideal" && x.team) { rows += `<div class="nw-r nw-ideal ${mine ? "mine" : ""}"><span class="news-k k-${x.kind}">${NEWS_KIND[x.kind][0]}</span><span class="nw-c"></span><span class="nw-t"><b>Equipo ideal de la fecha ${x.r}</b><span class="nw-xi">${x.team.map(([pid, v]) => `<span class="${pid === x.mvp ? "mvp" : ""}${P(pid)[1] === G.myClub ? " me" : ""}">${badge(P(pid)[1], 16)}<i>${P(pid)[2]}</i>${esc(surname(P(pid)[0]))}<em>${v}${P(pid)[2] === "AR" ? " at." : " g"}</em></span>`).join("")}</span></span></div>`; return; }
-    rows += `<div class="nw-r ${mine ? "mine" : ""}"><span class="news-k k-${x.kind}">${NEWS_KIND[x.kind][0]}</span><span class="nw-c">${x.c.slice(0, 2).map(c => badge(c, 20)).join("")}</span><span class="nw-t">${esc(x.txt)}</span></div>`;
-  });
+    const mine = (x.c || []).includes(G.myClub);
+    if (x.kind === "ideal" && x.team) { rows += `<div class="nw-r nw-ideal ${mine ? "mine" : ""}"><span class="news-k k-${x.kind}">${NEWS_KIND[x.kind][0]}</span><span class="nw-c"></span><span class="nw-t"><b>Equipo ideal de la fecha ${x.r}</b><span class="nw-xi">${x.team.filter(([pid]) => P(pid)).map(([pid, v]) => `<span class="${pid === x.mvp ? "mvp" : ""}${P(pid)[1] === G.myClub ? " me" : ""}">${badge(P(pid)[1], 16)}<i>${P(pid)[2]}</i>${esc(surname(P(pid)[0]))}<em>${v}${P(pid)[2] === "AR" ? " at." : " g"}</em></span>`).join("")}</span></span></div>`; return; }
+    rows += `<div class="nw-r ${mine ? "mine" : ""}"><span class="news-k k-${x.kind}">${(NEWS_KIND[x.kind] || ["NOTICIA"])[0]}</span><span class="nw-c">${(x.c || []).slice(0, 2).map(c => badge(c, 20)).join("")}</span><span class="nw-t">${esc(x.txt || "")}</span></div>`;
+  } catch (e) { logErr("news-row", e); } });
   return `<div class="cup-top"><div class="filters">${[["todas", "Todas"], ...Object.entries(NEWS_KIND).map(([k, v]) => [k, v[1]])].map(([k, l]) => `<button class="chip ${f === k ? "on" : ""}" data-newsf="${k}">${l}</button>`).join("")}</div><label class="chk sm"><input type="checkbox" id="news-mine" ${mineOnly ? "checked" : ""}> Solo mi liga y mi club</label></div>
   <section class="card flush nw">${list.length ? rows : '<p class="muted pad">Todavía no hay noticias.</p>'}${PGn.bar}</section>`;
 }
