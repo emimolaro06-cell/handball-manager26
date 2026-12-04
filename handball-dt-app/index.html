@@ -2035,6 +2035,52 @@ button,[data-go],[data-act]{touch-action:manipulation}
 @media (max-width:700px){.lr-skip{bottom:auto;top:12px;right:12px}}
 @media (orientation:portrait){.lr-room .lr-svg{background:#101820}}
 .f-tag.blue{background:rgba(59,130,246,.2);color:#7FB2FF}
+/* scouting */
+.scx{display:grid;grid-template-columns:minmax(380px,460px) 1fr;gap:16px;align-items:start}
+.scx-left{display:flex;flex-direction:column;gap:16px}
+.scx-form{display:flex;flex-direction:column;gap:9px}
+.scx-h{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}
+.scx-row{display:grid;grid-template-columns:86px 1fr;gap:8px;align-items:start}
+.scx-row>span{font-size:12px;color:var(--muted);padding-top:6px;font-weight:600}
+.scx-chips{display:flex;flex-wrap:wrap;gap:5px}.scx-chips .chip{padding:4px 9px;font-size:12px}
+.scx-row select{max-width:100%}
+.scx-go{display:flex;align-items:center;gap:12px;margin-top:4px;flex-wrap:wrap}
+.scx-tasks{display:flex;flex-direction:column;gap:8px}
+.scx-t{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:8px 0;border-top:1px solid var(--line)}
+.scx-t>div{display:flex;flex-direction:column;gap:3px;min-width:0;flex:1}.scx-t b{font-size:13px;line-height:1.3}
+.scx-reps{min-height:0}
+.scx-list{display:flex;flex-direction:column}
+.scx-r{display:grid;grid-template-columns:44px 1fr auto;gap:12px;padding:12px 16px;border-top:1px solid var(--line);align-items:start}
+.scx-i{display:flex;flex-direction:column;gap:3px;min-width:0}
+.scx-i>.sm:not(.muted){display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.scx-n{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.scx-v.ok{background:rgba(34,197,94,.16);color:#6EE7A0}.scx-v.mid{background:rgba(245,196,81,.16);color:var(--gold)}.scx-v.bad{background:rgba(255,107,107,.14);color:var(--red)}
+.scx-k{display:flex;align-items:center;gap:8px}.scx-k .dev-prog{width:90px;flex:none}
+.scx-m{display:flex;flex-direction:column;align-items:flex-end;gap:8px}.scx-m .med{font-size:20px;white-space:nowrap}
+.scx-b{display:flex;gap:5px;flex-wrap:wrap;justify-content:flex-end}.scx-b .chip{font-size:12px;padding:4px 9px}
+@media (max-width:1100px){.scx{grid-template-columns:1fr}}
+@media (max-width:600px){.scx-r{grid-template-columns:36px 1fr}.scx-m{grid-column:1/-1;flex-direction:row;justify-content:space-between;align-items:center}.scx-row{grid-template-columns:1fr}.scx-row>span{padding:0}}
+.scx-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px 10px}
+.scx-f{display:flex;flex-direction:column;gap:3px;font-size:12px;color:var(--muted);font-weight:600;min-width:0}.scx-f select{width:100%}
+.scx-sum{margin:2px 0 0;color:var(--text);opacity:.85}
+.scx-row{grid-template-columns:92px 1fr}
+/* editor de clubes */
+.ced{display:grid;grid-template-columns:300px 1fr;gap:16px;align-items:start}
+.ced-l .card-h select{width:100%}
+.ced-list{display:flex;flex-direction:column;max-height:calc(100vh - 272px);overflow:auto}
+.ced-c{display:flex;align-items:center;gap:10px;padding:8px 14px;background:none;border:0;border-top:1px solid var(--line);color:var(--text);text-align:left;cursor:pointer;font:inherit;font-size:13px}
+.ced-c.on{background:rgba(255,255,255,.07);box-shadow:inset 3px 0 var(--accent)}.ced-c span{flex:1}
+.ced-dot{width:7px;height:7px;border-radius:50%;background:var(--accent)}
+.ced-top{display:flex;gap:20px;align-items:flex-start;flex-wrap:wrap}
+.ced-prev{display:flex;align-items:center;gap:10px;padding:10px;background:rgba(0,0,0,.2)}
+.ced-f{display:flex;flex-direction:column;gap:10px;flex:1;min-width:260px}.ced-f label{display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--muted)}
+.ced-cols{display:flex;gap:14px}.ced-cols input[type=color]{width:90px;height:34px;padding:2px;background:none;border:1px solid var(--line);cursor:pointer}
+.ced-pl{margin-top:14px}.ced-ph{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:6px}
+.ced-rows{display:grid;grid-template-columns:1fr 1fr;gap:4px 14px;max-height:calc(100vh - 486px);min-height:160px;overflow:auto}
+.ced-r{display:grid;grid-template-columns:28px 52px 1fr auto;gap:6px;align-items:center}
+.ced-r input{padding:4px 6px;font-size:13px;min-width:0}.ced-pos{font-size:11px;font-weight:700;color:var(--muted)}
+.ced-note{margin:10px 0 0}
+@media (max-width:1100px){.ced{grid-template-columns:1fr}.ced-list{max-height:220px}.ced-rows{grid-template-columns:1fr;max-height:none}}
 
 </style>
 </head>
@@ -2759,7 +2805,7 @@ const CLUB_KIT = {
   "Quilmes (A.A.C.F.)": ["#FFFFFF", "#0B2D6B", "h"], "River Plate": ["#FFFFFF", "#E30613", "b"], "Estudiantes de La Plata": ["#E30613", "#FFFFFF", "v"],
   "Vélez Sarsfield": ["#FFFFFF", "#0033A0", "c"], "C.A. Lanús": ["#7A1F2B", "#FFFFFF", "l"], "Boca Juniors": ["#003F8F", "#FDB913", "h"],
   "Defensa y Justicia": ["#00843D", "#FFD100", "m"], "Club Ferrocarril Mitre": ["#0B3D91", "#FFFFFF", "b"], "Comunicaciones": ["#F2C12E", "#0B3D91", "h"],
-  "UBA": ["#0B2D6B", "#FFFFFF", "l"], "San Telmo": ["#5EB6E4", "#FFFFFF", "v"],
+  "UBA": ["#0B2D6B", "#FFFFFF", "l"], "San Telmo": ["#5EB6E4", "#FFFFFF", "v"], "Nuestra Señora de Luján": ["#1F3A93", "#D62828", "c"],
   "THW Kiel": ["#FFFFFF", "#111111", "m"], "Füchse Berlin": ["#00A651", "#FFFFFF", "l"], "SC Magdeburg": ["#00843D", "#E30613", "h"],
   "SG Flensburg-Handewitt": ["#003E7E", "#E30613", "h"], "MT Melsungen": ["#E30613", "#111111", "b"], "VfL Gummersbach": ["#0B3D91", "#FFFFFF", "h"],
   "Rhein-Neckar Löwen": ["#FFD200", "#0A2A66", "l"], "TSV Hannover-Burgdorf": ["#111111", "#E30613", "b"], "TBV Lemgo Lippe": ["#0B3D91", "#FFFFFF", "c"],
@@ -2768,8 +2814,12 @@ const CLUB_KIT = {
   "ThSV Eisenach": ["#0B3D91", "#FFFFFF", "h"], "SC DHfK Leipzig": ["#00843D", "#FFFFFF", "l"], "GWD Minden": ["#00843D", "#FFFFFF", "m"],
   "TuSEM Essen": ["#E30613", "#FFFFFF", "b"], "TSV Bayer Dormagen": ["#0B3D91", "#E30613", "h"], "VfL Eintracht Hagen": ["#F2C12E", "#0B3D91", "c"],
 };
+// cambios del editor de clubes: colores, nombres de clubes y jugadores (valen para todas las partidas de este dispositivo)
+let MODS = { kit: {}, cn: {}, pn: {}, num: {} }; try { MODS = Object.assign(MODS, JSON.parse(localStorage.getItem("handballdt_mods") || "{}")); } catch (e) { }
+function saveMods() { try { localStorage.setItem("handballdt_mods", JSON.stringify(MODS)); } catch (e) { } if (typeof JERSEY_CACHE !== "undefined") JERSEY_CACHE.clear(); }
+function applyMods() { for (const ci in MODS.cn) if (DB.clubs[ci]) DB.clubs[ci].n = MODS.cn[ci]; for (const pid in MODS.pn) if (DB.players[pid]) DB.players[pid][0] = MODS.pn[pid]; for (const pid in MODS.num) if (DB.players[pid]) DB.players[pid][7] = MODS.num[pid]; }
 function clubKit(ci) {
-  const k = CLUB_KIT[club(ci).n]; if (k) return k;
+  const mk = MODS.kit[ci]; if (mk) return mk; const k = CLUB_KIT[(typeof CLUB_N0 !== "undefined" && CLUB_N0[ci]) || club(ci).n]; if (k) return k;
   const r = seedRnd(ci * 7 + 3); const a = Math.floor(r() * KIT.length); let b = Math.floor(r() * KIT.length);
   if (b === a || (KIT[a] === "#FFFFFF" && KIT[b] === "#F2C12E")) b = (a + 5) % KIT.length;
   return [KIT[a], KIT[b], "vbhmcl"[Math.floor(r() * 6)]];
@@ -3212,7 +3262,7 @@ function dayEvents() {
   retrainDay();
   try { ntDay(); } catch (e) { logErr("nt", e); }
   if (G.fin) { resolveOffers(); if (dayDate(G.day).getDate() === 1) monthlyFinances(); if (dow === 1) aiBids(); }
-  analystDay();
+  analystDay(); try { if (G.sc) scDaily(); } catch (e) { logErr("scout", e); }
   if (dow === 1 && G.conf != null) boardWeekly();
   if (dow === 1 && G.staff) lockerWeekly();
   if (dow === 1) { acadWeekly(); itWeeklyTick(); try { devWeekly(); } catch (e) { logErr("dev", e); } try { rumorWeekly(); } catch (e) { logErr("rumor", e); } }
@@ -3294,11 +3344,11 @@ function applyWorld() {
   (W.add || []).forEach(p => DB.players.push(p));
   for (const k in (W.club || {})) if (DB.players[k]) DB.players[k][1] = W.club[k];
   for (const k in (W.ovr || {})) { const o = W.ovr[k], p = DB.players[k]; if (!p) continue; p[3] = o[0]; p[8] = o[1]; }
-  buildRosters(DB);
+  applyMods(); buildRosters(DB);
   if (typeof syncLearn === "function" && G) syncLearn();
 }
 // potencial oculto: los jugadores originales lo sacan de su media y edad de arranque; los nuevos lo guardan al crearse
-const DB0P = JSON.parse(DB0).players;
+const DB0P = JSON.parse(DB0).players, CLUB_N0 = JSON.parse(DB0).clubs.map(c => c.n); applyMods();
 function potOf(pid) {
   const W = G.world; if (W.pot && W.pot[pid] != null) return W.pot[pid];
   const o = DB0P[pid] || P(pid), a = o[4], r = seedRnd(pid * 7 + 13)();
@@ -4701,13 +4751,15 @@ const NAV_GROUPS = [
   { g: "TÁCTICA", items: [["tactics", "Próximo partido"], ["model", "Modelo de juego"], ["plays", "Jugadas"]] },
   { g: "ENTRENAMIENTO", items: [["pre", "Pretemporada"], ["cal", "Calendario"]] },
   { g: "COMPETICIÓN", items: [["table", "Tabla de posiciones"], ["stats", "Estadísticas"], ["cl", "Champions EHF"], ["cups", "Copas"]] },
-  { g: "CLUB", items: [["office", "Despacho"], ["market", "Mercado de pases"], ["fin", "Finanzas"]] },
+  { g: "CLUB", items: [["office", "Despacho"], ["market", "Mercado de pases"], ["scout", "Scouting"], ["fin", "Finanzas"]] },
 ];
 function navGroupOf(v) { if (["match", "end", "prematch", "press", "live", "coachsetup"].includes(v)) return v === "prematch" || v === "live" ? 2 : 0; const i = NAV_GROUPS.findIndex(g => g.items.some(([k]) => k === v)); return i < 0 ? 0 : i; }
-const SUBNAV = { office: ["office", "market", "fin"], market: ["office", "market", "fin"], fin: ["office", "market", "fin"], squad: ["squad", "train", "staff", "youth"], train: ["squad", "train", "staff", "youth"], staff: ["squad", "train", "staff", "youth"], youth: ["squad", "train", "staff", "youth"], tactics: ["tactics", "model", "plays"], model: ["tactics", "model", "plays"], plays: ["tactics", "model", "plays"], table: ["table", "stats", "cl", "cups"], stats: ["table", "stats", "cl", "cups"], cl: ["table", "stats", "cl", "cups"], cups: ["table", "stats", "cl", "cups"] };
+const SUBNAV = { office: ["office", "market", "scout", "fin"], market: ["office", "market", "scout", "fin"], scout: ["office", "market", "scout", "fin"], fin: ["office", "market", "scout", "fin"], squad: ["squad", "train", "staff", "youth"], train: ["squad", "train", "staff", "youth"], staff: ["squad", "train", "staff", "youth"], youth: ["squad", "train", "staff", "youth"], tactics: ["tactics", "model", "plays"], model: ["tactics", "model", "plays"], plays: ["tactics", "model", "plays"], table: ["table", "stats", "cl", "cups"], stats: ["table", "stats", "cl", "cups"], cl: ["table", "stats", "cl", "cups"], cups: ["table", "stats", "cl", "cups"] };
 const NAV_NAME = { youth: "Cantera", pre: "Pretemporada", coach: "Mi perfil", news: "Noticias", staff: "Cuerpo técnico", cups: "Copas", office: "Despacho", cl: "Champions", market: "Mercado de pases", fin: "Finanzas", home: "Inicio", inbox: "Novedades", squad: "Plantel", train: "Estado físico", tactics: "Próximo partido", model: "Modelo de juego", plays: "Jugadas", cal: "Calendario", table: "Tabla", stats: "Estadísticas", match: "Último partido", end: "Cierre de temporada" };
 const VIEWS = {
   dev: ["Desarrollo", () => vDev()],
+  scout: ["Scouting", () => vScout()],
+  clubed: ["Editor de clubes", () => vClubEd()],
   rival: ["Informe del rival", () => vRival()],
   history: ["Historia del club", () => vHistory()],
   guide: ["Cómo se juega", () => vGuide()], updates: ["Mejoras y actualizaciones", () => vUpdates()],
@@ -5005,7 +5057,7 @@ const TOPTABS = [
   { k: "plantel", n: "Plantel", hub: "hubPlantel", items: [["squad", "Jugadores"], ["train", "Estado físico"], ["cal", "Entrenamiento"], ["pre", "Pretemporada"], ["dev", "Desarrollo"], ["youth", "Cantera"], ["staff", "Cuerpo técnico"]] },
   { k: "tactica", n: "Táctica", hub: "hubTactica", items: [["rival", "Rival"], ["tactics", "Próximo partido"], ["model", "Modelo de juego"], ["plays", "Jugadas"]] },
   { k: "comp", n: "Competición", hub: "hubComp", items: [["table", "Tablas"], ["stats", "Estadísticas"], ["cl", "Champions"], ["cups", "Copas"]] },
-  { k: "club", n: "Club", hub: "hubClub", items: [["office", "Despacho"], ["market", "Mercado"], ["fin", "Finanzas"], ["coach", "Mi perfil"], ["history", "Historia"], ["guide", "Cómo se juega"], ["updates", "Mejoras"]] },
+  { k: "club", n: "Club", hub: "hubClub", items: [["office", "Despacho"], ["market", "Mercado"], ["scout", "Scouting"], ["fin", "Finanzas"], ["coach", "Mi perfil"], ["history", "Historia"], ["clubed", "Editor"], ["guide", "Guía"], ["updates", "Mejoras"]] },
 ];
 function tabOf(v) { if (["prematch", "live", "press"].includes(v)) return "tactica"; if (["meet"].includes(v)) return "plantel"; const t = TOPTABS.find(t => t.hub === v || t.items.some(([k]) => k === v)); return t ? t.k : "central"; }
 function tabBadge(t) { return t.items.reduce((a, [k]) => a + (navBadge(k) ? 1 : 0), 0) + (t.k === "central" && unread() ? 1 : 0); }
@@ -7656,6 +7708,156 @@ function vDev() {
     ${Object.keys(G.loanOut || {}).length ? `<section class="card dev-out"><span class="kicker">CEDIDOS</span>${Object.entries(G.loanOut).map(([k, L]) => { const st = G.S.stats[+k] || {}; return `<div class="kv"><span>${esc(P(+k)[0])} · ${badge(L.to, 16)} ${esc(club(L.to).n)}</span><b>${st.pj || 0} PJ${st.g ? ` · ${st.g} goles` : ""}</b></div>`; }).join("")}</section>` : ""}
   </div>`;
 }
+// ---------- SCOUTING: encargos al ojeador, informes con lo que se sabe de cada jugador ----------
+const SC_POS = [["todos", "Cualquiera"], ["AR", "Arquero"], ["EI", "Extremo izq."], ["ED", "Extremo der."], ["LI", "Lateral izq."], ["LD", "Lateral der."], ["CE", "Central"], ["PI", "Pivote"]];
+const SC_AGE = { cualquiera: ["Cualquier edad", 17, 34], joven: ["Joven (hasta 21)", 17, 21], hecho: ["Hecho (22 a 29)", 22, 29], experiencia: ["Con experiencia (30+)", 30, 36] };
+const SC_LVL = { titular: ["Que juegue de titular", "Mejor que el titular de ese puesto"], recambio: ["Un recambio", "Que esté a la altura del suplente"], promesa: ["Una promesa", "Joven, con margen para crecer"] };
+const SC_PROF = { cualquiera: ["Cualquier perfil", null], lanzador: ["Lanzador de 9 m", 0], penetrador: ["Bueno en el 1 contra 1", 3], defensor: ["Defensor", 6], rapido: ["Rápido para el contraataque", 5], armador: ["Buen pasador", 4], frio: ["Ejecutor de 7 metros", 2] };
+const SC_GKPROF = { cualquiera: ["Cualquier perfil", null], reflejos: ["Reflejos", 2], lejos: ["Ataja de 9 m", 4], unoauno: ["Gana el 1 contra 1", 6], sietem: ["Ataja 7 metros", 5] };
+const SC_REG = { todo: "Todo el mundo", mio: "Mi país", sa: "Sudamérica", ibe: "España y Portugal", cen: "Alemania, Francia, Suiza e Italia", nor: "Escandinavia", est: "Hungría, Polonia y Rumania", bal: "Balcanes", libres: "Solo jugadores libres" };
+const SC_BUD = { libre: ["Sin pase (libres)", 0], bajo: ["Barato", 0.25], medio: ["Lo que se pueda", 0.6], todo: ["Todo el presupuesto", 1] };
+const SC_DUR = [[14, "2 semanas"], [28, "4 semanas"], [56, "8 semanas"]];
+function scInit() { const S = G.sc = G.sc || { tasks: [], rep: {}, short: [], seq: 1 }; S.rep = S.rep || {}; S.short = S.short || []; return S; }
+const scLvl = () => G.staff ? Math.max(1, staffLvl("ojeador")) : 1;
+const scMaxTasks = () => scLvl() >= 4 ? 3 : scLvl() >= 2 ? 2 : 1;
+const scName = () => analystName();
+// qué tan lejos ve el ojeador: con poco conocimiento, la media es un rango
+function scRange(pid) { const k = (G.sc.rep[pid] || {}).k || 0, r = R(P(pid)[3]), e = Math.max(0, Math.round((100 - k) / 12)), s = seedRnd(pid * 3 + 1)(); const lo = clampN(r - Math.round(e * (0.3 + s * 0.7)), 1, 99); return k >= 95 ? [r, r] : [lo, clampN(lo + e, 1, 99)]; }
+function scStarter(pos) { const mine = ROSTER[G.myClub].filter(x => !(G.loans || {})[x]); const r = mine.map(x => ratingAt(DB, x, pos)).sort((a, b) => b - a); return [r[0] || 0, r[1] || 0]; }
+function scMatch(T, pid) {
+  const p = P(pid); if (!p || p[1] === G.myClub || p[1] === -2 || (G.loanOut || {})[pid]) return -1;
+  const a = age(pid), [, amin, amax] = SC_AGE[T.age]; if (a < amin || a > amax) return -1;
+  if (T.pos !== "todos" && p[2] !== T.pos) return -1;
+  const ci = p[1], cty = ci >= 0 ? ctyOf(ci) : null, my = ctyOf(G.myClub);
+  if (T.reg === "libres" && ci !== -1) return -1;
+  if (ci >= 0 && !LEAGUES[G.clubLeague[ci]]) return -1;
+  if (!["todo", "libres"].includes(T.reg) && ci >= 0 && (T.reg === "mio" ? cty !== my : REGION[cty] !== T.reg)) return -1;
+  const fee = ci < 0 ? 0 : valueOf(pid), cap = T.bud === "libre" ? 0 : G.fin.bal * SC_BUD[T.bud][1]; if (fee > cap + 1) return -1;
+  const pos = p[2], [st, bk] = scStarter(pos), rt = ratingAt(DB, pid, pos);
+  let sc = 0;
+  if (T.lvl === "titular") { if (rt < st + 0.4) return -1; sc += (rt - st) * 2; }
+  else if (T.lvl === "recambio") { if (rt < bk - 0.5 || rt > st + 3) return -1; sc += 3 - Math.abs(rt - bk); }
+  else { if (a > 22 || potOf(pid) < st - 1) return -1; sc += (potOf(pid) - rt) * 1.2 + (potOf(pid) - st); }
+  const prof = (pos === "AR" ? SC_GKPROF : SC_PROF)[T.prof]; if (prof && prof[1] != null) { const v = (p[8] || [])[prof[1]] || 0; if (v < 13) return -1; sc += (v - 13) * 0.8; }
+  if (!wouldCome(pid)) sc -= 4;
+  return sc + Math.random() * 2;
+}
+function scNote(pid) {
+  const p = P(pid), k = G.sc.rep[pid].k, names = p[2] === "AR" ? GK_ATTR : FIELD_ATTR, at = (p[8] || []).map((v, i) => [v, i]).sort((a, b) => b[0] - a[0]);
+  const good = at[0] ? names[at[0][1]].toLowerCase() : "", good2 = at[1] ? names[at[1][1]].toLowerCase() : "", bad = at.length ? names[at[at.length - 1][1]].toLowerCase() : "";
+  const seen = k >= 80 ? "Lo vi varias veces, en casa y de visitante." : k >= 55 ? "Lo vi dos partidos completos." : "Lo vi una vez, hay que confirmar.";
+  const strong = `Lo mejor que tiene: ${good}${k >= 55 ? ` y ${good2}` : ""}.`, weak = k >= 55 ? ` Donde flojea: ${bad}.` : "";
+  const come = wouldCome(pid) ? "" : " Por lo que averigüé, hoy no tiene ganas de venir.";
+  return `${seen} ${strong}${weak}${come}`;
+}
+function scVerdict(pid) {
+  const p = P(pid), [lo, hi] = scRange(pid), mid = (lo + hi) / 2, [st, bk] = scStarter(p[2]).map(R);
+  if (mid >= st + 2) return ["ok", "Mejora al titular"]; if (mid >= bk - 1) return ["mid", "Sirve de recambio"];
+  if (age(pid) <= 21 && (G.sc.rep[pid].k >= 60 || scLvl() >= 2) && R(potOf(pid)) >= st) return ["mid", "Para el futuro"]; return ["bad", "Hoy no nos sirve"];
+}
+function scDaily() {
+  if (!G.fin || G.fired || !G.sc) return; const S = G.sc, lv = scLvl();
+  for (const T of S.tasks) {
+    if (T.done) continue;
+    const every = Math.max(2, 7 - lv);
+    if ((G.day - T.start) % every === 0 && G.day > T.start) {
+      // mira a uno nuevo y profundiza en los que ya encontró
+      T.found.forEach(pid => { const r = S.rep[pid]; if (r) r.k = Math.min(100, r.k + 6 + lv * 2); });
+      const taken = new Set(Object.keys(S.rep).map(Number)), pool = [];
+      DB.players.forEach((p, pid) => { if (taken.has(pid)) return; const sc = scMatch(T, pid); if (sc >= 0) pool.push([sc, pid]); });
+      pool.sort((a, b) => b[0] - a[0]);
+      const pick = pool[Math.floor(Math.random() * Math.min(pool.length, Math.max(1, 9 - lv * 1.5)))];
+      if (pick && T.found.length < 8) { S.rep[pick[1]] = { k: 25 + lv * 7 + Math.floor(Math.random() * 10), task: T.id, day: G.day }; T.found.push(pick[1]); T.fresh = (T.fresh || 0) + 1; }
+      else if (!pick) T.dry = (T.dry || 0) + 1;
+    }
+    if (G.day >= T.start + T.days) {
+      T.done = true; const got = T.found.filter(pid => S.rep[pid]);
+      addMsg(scName(), got.length ? `Terminé el encargo: ${got.length} ${got.length === 1 ? "jugador" : "jugadores"}` : "Terminé el encargo: no encontré nada", got.length
+        ? `<p>Busqué ${esc(scTaskLabel(T))}.</p><div class="ana-list">${got.slice(0, 5).map(pid => { const p = P(pid), [lo, hi] = scRange(pid), v = scVerdict(pid); return `<div class="ana-r"><span class="ana-face">${faceSVG(pid)}</span><div class="ana-t"><b>${esc(p[0])}</b><span class="sm muted">${p[2]} · ${age(pid)} años · ${p[1] >= 0 ? esc(club(p[1]).n) : "Libre"}</span><span class="sm">${esc(scNote(pid))}</span></div><b class="pc-mi">${lo === hi ? lo : lo + "–" + hi}</b></div>`; }).join("")}</div><p><button class="btn ghost" data-go="scout">Ver los informes en Scouting ›</button></p>`
+        : `<p>Busqué ${esc(scTaskLabel(T))} y no apareció nadie que cumpla todo. Probá aflojando algo: la edad, la región o el presupuesto.</p>`);
+    }
+  }
+  // los seguidos de cerca: un poco más cada semana
+  if (dayDate(G.day).getDay() === 1) S.short.forEach(pid => { const r = S.rep[pid]; if (r) r.k = Math.min(100, r.k + 8 + lv * 2); });
+  S.tasks = S.tasks.filter(T => !T.done || G.day - T.start - T.days < 21).slice(-8);
+}
+function scTaskLabel(T) { const pos = SC_POS.find(x => x[0] === T.pos)[1].toLowerCase(), prof = ((T.pos === "AR" ? SC_GKPROF : SC_PROF)[T.prof] || [])[0]; return `${T.pos === "todos" ? "jugadores" : pos === "arquero" ? "un arquero" : "un " + pos}${T.prof !== "cualquiera" && prof ? ", " + prof.toLowerCase() : ""}, ${SC_LVL[T.lvl][0].toLowerCase()}, ${SC_AGE[T.age][0].toLowerCase()}, en ${SC_REG[T.reg].toLowerCase()}`; }
+function scSend() {
+  const S = scInit(), F = UI.scF; if (S.tasks.filter(T => !T.done).length >= scMaxTasks()) return;
+  const T = { id: S.seq++, ...F, start: G.day, days: F.dur, found: [] }; S.tasks.push(T);
+  save(); render(); toast("Encargo enviado. Los primeros informes llegan en unos días.");
+}
+function vScout() {
+  const S = scInit(), lv = scLvl(), act = S.tasks.filter(T => !T.done), F = UI.scF = UI.scF || { pos: "todos", age: "cualquiera", lvl: "titular", prof: "cualquiera", reg: "todo", bud: "medio", dur: 28 };
+  const profs = F.pos === "AR" ? SC_GKPROF : SC_PROF; if (!profs[F.prof]) F.prof = "cualquiera";
+  const chips = (k, list) => list.map(([v, l]) => `<button class="chip ${String(F[k]) === String(v) ? "on" : ""}" data-scf="${k}" data-val="${v}">${esc(l)}</button>`).join("");
+  const sel = (k, list, lab) => `<label class="scx-f"><span>${lab}</span><select data-scf="${k}">${list.map(([v, l]) => `<option value="${v}" ${String(F[k]) === String(v) ? "selected" : ""}>${esc(l)}</option>`).join("")}</select></label>`;
+  const form = `<section class="card scx-form"><div class="scx-h"><span class="kicker">NUEVO ENCARGO</span><span class="sm muted">${esc(scName())} · ${"★".repeat(lv)}${"☆".repeat(5 - lv)} · ${act.length} de ${scMaxTasks()} ${scMaxTasks() === 1 ? "encargo" : "encargos"}</span></div>
+    <div class="scx-row"><span>Qué buscamos</span><div class="scx-chips">${chips("lvl", Object.entries(SC_LVL).map(([k, v]) => [k, v[0]]))}</div></div>
+    <div class="scx-grid">${sel("pos", SC_POS, "Puesto")}${sel("prof", Object.entries(profs).map(([k, v]) => [k, v[0]]), "Perfil")}${sel("age", Object.entries(SC_AGE).map(([k, v]) => [k, v[0]]), "Edad")}${sel("reg", Object.entries(SC_REG), "Dónde")}${sel("bud", Object.entries(SC_BUD).map(([k, v]) => [k, v[0] + (v[1] ? ` · hasta ${fmtM(G.fin.bal * v[1])}` : "")]), "Pase")}${sel("dur", SC_DUR, "Tiempo")}</div>
+    <p class="sm scx-sum">${esc(scName())} va a buscar ${esc(scTaskLabel(F))}.</p>
+    <div class="scx-go"><button class="btn" data-scgo="1" ${act.length >= scMaxTasks() ? "disabled" : ""}>Mandar al ojeador</button>${act.length >= scMaxTasks() ? `<span class="sm muted">Está con todo ocupado.${lv < 4 ? " Un ojeador mejor puede llevar más encargos a la vez." : ""}</span>` : `<span class="sm muted">Cuanto mejor el ojeador, más rápido encuentra y mejor los conoce.</span>`}</div></section>`;
+  const tasks = `<section class="card scx-tasks"><span class="kicker">ENCARGOS</span>${S.tasks.length ? S.tasks.slice().reverse().slice(0, 4).map(T => { const pr = Math.min(100, Math.round((G.day - T.start) / T.days * 100)); return `<div class="scx-t"><div><b>${esc(scTaskLabel(T).replace(/^./, c => c.toUpperCase()))}</b><span class="sm muted">${T.done ? "Terminado" : `Quedan ${Math.max(0, T.start + T.days - G.day)} días`} · ${T.found.length} ${T.found.length === 1 ? "encontrado" : "encontrados"}</span><div class="dev-prog"><i style="width:${pr}%"></i></div></div>${T.done ? "" : `<button class="chip" data-sccancel="${T.id}">Cortar</button>`}</div>`; }).join("") : `<p class="sm muted">Todavía no le pediste nada. Armá el primer encargo a la izquierda.</p>`}</section>`;
+  const tab = UI.scTab || "rep", ids = (tab === "short" ? S.short : Object.keys(S.rep).map(Number).filter(pid => !S.rep[pid].off).sort((a, b) => S.rep[b].day - S.rep[a].day)).filter(pid => P(pid) && P(pid)[1] !== G.myClub);
+  const PG = pg("scx", ids, tab);
+  const card = pid => { const p = P(pid), r = S.rep[pid], [lo, hi] = scRange(pid), [vc, vt] = scVerdict(pid), ci = p[1], sh = S.short.includes(pid);
+    return `<div class="scx-r"><span class="face-s">${faceSVG(pid)}</span><div class="scx-i"><div class="scx-n"><b>${esc(p[0])}</b><span class="tag scx-v ${vc}">${vt}</span></div>
+      <span class="sm muted">${p[2]} · ${age(pid)} años · ${esc(natName(p[5]))} · ${ci >= 0 ? `${badge(ci, 14)} ${esc(club(ci).n)}` : "Libre"}${ci >= 0 ? ` · pase ≈ ${fmtM(valueOf(pid))}` : ""}</span>
+      <span class="sm">${esc(scNote(pid))}</span>
+      <div class="scx-k"><span class="sm muted">Lo conoce</span><div class="dev-prog"><i style="width:${r.k}%"></i></div><span class="sm">${r.k}%</span>${lv >= 2 || r.k >= 60 ? `<span class="sm muted">· potencial ${"★".repeat(potStars(pid))}</span>` : ""}</div></div>
+      <div class="scx-m"><b class="med">${lo === hi ? lo : lo + "–" + hi}</b><div class="scx-b"><button class="chip ${sh ? "on" : ""}" data-scshort="${pid}">${sh ? "Siguiendo ✓" : "Seguir de cerca"}</button><button class="chip" data-scmk="${pid}">Al mercado</button>${sh ? "" : `<button class="chip" data-scoff="${pid}" title="Descartar">✕</button>`}</div></div></div>`; };
+  const reps = `<section class="card flush scx-reps"><div class="card-h"><div class="filters"><button class="chip ${tab === "rep" ? "on" : ""}" data-sctab="rep">Informes (${Object.keys(S.rep).filter(k => !S.rep[k].off).length})</button><button class="chip ${tab === "short" ? "on" : ""}" data-sctab="short">Seguidos (${S.short.length})</button></div><span class="sm muted">${tab === "short" ? "El ojeador los sigue viendo cada semana." : "Con más partidos vistos, la media se afina."}</span></div>
+    <div class="scx-list">${PG.items.length ? PG.items.map(card).join("") : `<p class="sm muted" style="padding:16px">${tab === "short" ? "No estás siguiendo a nadie. En un informe tocá «Seguir de cerca»." : "Cuando el ojeador vea a alguien, aparece acá."}</p>`}</div>${PG.bar}</section>`;
+  return `<div class="scx"><div class="scx-left">${form}${tasks}</div>${reps}</div>`;
+}
+
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-scf]:not(select),[data-scshort],[data-scmk],[data-scoff],[data-sctab],[data-sccancel],[data-scgo]"); if (!b || !G) return; const d = b.dataset, S = scInit();
+  if (d.scf) { const v = d.val; UI.scF[d.scf] = d.scf === "dur" ? +v : v; if (d.scf === "lvl" && v === "promesa") UI.scF.age = "joven"; render(); return; }
+  if (d.scgo) { scSend(); return; }
+  if (d.sctab) { UI.scTab = d.sctab; render(); return; }
+  if (d.sccancel) { const T = S.tasks.find(t => t.id === +d.sccancel); if (T) { T.done = true; T.days = Math.max(1, G.day - T.start); } save(); render(); return; }
+  if (d.scshort) { const pid = +d.scshort, i = S.short.indexOf(pid); if (i >= 0) S.short.splice(i, 1); else if (S.short.length < 10) S.short.push(pid); else toast("Ya sigue a diez jugadores. Sacá a alguno primero."); save(); render(); return; }
+  if (d.scoff) { const r = S.rep[+d.scoff]; if (r) r.off = true; save(); render(); return; }
+  if (d.scmk) { UI.mk = { pos: "todos", lg: "todas", min: 0, age: 40, libres: false, page: 0, q: P(+d.scmk)[0], nat: "todas" }; UI.mkSel = +d.scmk; UI.view = "market"; render(); return; }
+});
+document.addEventListener("change", e => { const s = e.target.closest("select[data-scf]"); if (s && UI.scF) { const k = s.dataset.scf; UI.scF[k] = k === "dur" ? +s.value : s.value; if (k === "pos") UI.scF.prof = "cualquiera"; render(); } });
+// ---------- EDITOR DE CLUBES: colores, nombre y plantel ----------
+const PATS = [["l", "Lisa"], ["v", "Bastones"], ["h", "Franjas"], ["c", "Faja"], ["b", "Banda"], ["m", "Mangas"]];
+function vClubEd() {
+  const E = UI.ced = UI.ced || { lg: G ? G.clubLeague[G.myClub] : "arg1", ci: G ? G.myClub : 16 };
+  const lgClubs = DB.clubs.map((c, i) => i).filter(i => (G ? G.clubLeague[i] : DB.clubs[i].l) === E.lg).sort((a, b) => club(a).n.localeCompare(club(b).n, "es"));
+  if (!lgClubs.includes(E.ci)) E.ci = lgClubs[0];
+  const ci = E.ci, [c1, c2, pat] = clubKit(ci), roster = (ROSTER[ci] || []).slice().sort((a, b) => POS_ORDER.indexOf(P(a)[2]) - POS_ORDER.indexOf(P(b)[2]) || P(b)[3] - P(a)[3]);
+  const edited = MODS.kit[ci] || MODS.cn[ci] != null || roster.some(pid => MODS.pn[pid] != null || MODS.num[pid] != null);
+  const demo = roster[0];
+  return `<div class="ced">
+    <section class="card flush ced-l"><div class="card-h"><select data-ced="lg">${Object.keys(LEAGUES).map(id => `<option value="${id}" ${E.lg === id ? "selected" : ""}>${esc(LG_LABEL(id))}</option>`).join("")}</select></div>
+      <div class="ced-list">${lgClubs.map(i => `<button class="ced-c ${i === ci ? "on" : ""}" data-cedci="${i}">${badge(i, 22)}<span>${esc(club(i).n)}</span>${MODS.kit[i] || MODS.cn[i] != null ? '<i class="ced-dot"></i>' : ""}</button>`).join("")}</div></section>
+    <section class="card ced-k"><div class="ced-top"><div class="ced-prev">${badge(ci, 64)}${demo != null ? jerseySVG(demo, 96) : ""}</div>
+      <div class="ced-f"><label>Nombre del club<input type="text" data-cedname value="${esc(club(ci).n)}" maxlength="40"></label>
+        <div class="ced-cols"><label>Color principal<input type="color" data-cedcol="0" value="${c1}"></label><label>Segundo color<input type="color" data-cedcol="1" value="${c2}"></label></div>
+        <div><span class="sm muted">Diseño de la camiseta</span><div class="filters">${PATS.map(([k, l]) => `<button class="chip ${pat === k ? "on" : ""}" data-cedpat="${k}">${l}</button>`).join("")}</div></div>
+        ${edited ? `<button class="link" data-cedreset="${ci}">Volver a como venía</button>` : ""}</div></div>
+      <div class="ced-pl"><div class="ced-ph"><span class="kicker">PLANTEL · ${roster.length}</span><span class="sm muted">Cambiá nombres y números. Se guarda solo.</span></div>
+        <div class="ced-rows">${roster.map(pid => { const p = P(pid); return `<div class="ced-r"><span class="ced-pos">${p[2]}</span><input type="number" min="1" max="99" data-cednum="${pid}" value="${esc(String(p[7] || ""))}"><input type="text" data-cedpn="${pid}" value="${esc(p[0])}" maxlength="40"><span class="sm muted">${age(pid)} años · ${R(p[3])}</span></div>`; }).join("")}</div></div>
+      <p class="sm muted ced-note">Los cambios valen para todas tus partidas en este dispositivo.</p></section>
+  </div>`;
+}
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-cedci],[data-cedpat],[data-cedreset]"); if (!b) return; const d = b.dataset, E = UI.ced;
+  if (d.cedci) { E.ci = +d.cedci; render(); return; }
+  if (d.cedpat) { const k = clubKit(E.ci).slice(); k[2] = d.cedpat; MODS.kit[E.ci] = k; saveMods(); render(); return; }
+  if (d.cedreset) { const ci = +d.cedreset; delete MODS.kit[ci]; if (MODS.cn[ci] != null) { delete MODS.cn[ci]; DB.clubs[ci].n = CLUB_N0[ci]; } (ROSTER[ci] || []).forEach(pid => { if (MODS.pn[pid] != null) { delete MODS.pn[pid]; DB.players[pid][0] = DB0P[pid] ? DB0P[pid][0] : DB.players[pid][0]; } if (MODS.num[pid] != null) { delete MODS.num[pid]; if (DB0P[pid]) DB.players[pid][7] = DB0P[pid][7]; } }); saveMods(); render(); return; }
+});
+document.addEventListener("change", e => {
+  const t = e.target, E = UI.ced; if (!E) return;
+  if (t.matches("select[data-ced]")) { E.lg = t.value; E.ci = null; render(); return; }
+  if (t.matches("[data-cedcol]")) { const k = clubKit(E.ci).slice(); k[+t.dataset.cedcol] = t.value.toUpperCase(); MODS.kit[E.ci] = k; saveMods(); render(); return; }
+  if (t.matches("[data-cedname]")) { const v = t.value.trim(); if (v) { MODS.cn[E.ci] = v; DB.clubs[E.ci].n = v; saveMods(); render(); } return; }
+  if (t.matches("[data-cedpn]")) { const v = t.value.trim(), pid = +t.dataset.cedpn; if (v) { MODS.pn[pid] = v; DB.players[pid][0] = v; saveMods(); } return; }
+  if (t.matches("[data-cednum]")) { const v = clampN(+t.value || 0, 1, 99), pid = +t.dataset.cednum; MODS.num[pid] = v; DB.players[pid][7] = v; saveMods(); render(); return; }
+});
 // ---------- INFORME DEL RIVAL ----------
 const A_ = (pid, k) => { const a = P(pid)[8] || []; return a[k] != null ? a[k] : P(pid)[3]; };
 function scoutMetrics(ci) {
@@ -7691,8 +7893,9 @@ function vRival() {
   </div>`;
 }
 // ---------- MEJORAS Y ACTUALIZACIONES ----------
-const GAME_VER = "3.0";
+const GAME_VER = "3.1";
 const CHANGELOG = [
+  ["3.1", "4 de diciembre de 2026", ["Scouting: le das encargos al ojeador (puesto, qué buscás, perfil, edad, región, cuánto podés pagar y por cuánto tiempo). Te va mandando informes y, cuantos más partidos ve, mejor conoce al jugador.", "Seguidos: marcá jugadores para que el ojeador los siga viendo cada semana.", "Editor de clubes (Club › Editor): cambiá colores, diseño de camiseta, nombre del club y los nombres y números de los jugadores.", "Nuestra Señora de Luján ahora juega de azul y rojo."]],
   ["3.0", "4 de diciembre de 2026", ["Rojas y azules como en el handball: la roja termina en ese partido y no suspende. La tarjeta azul va con informe y puede costar de una a tres fechas. Las suspensiones por roja que tenías se levantaron.", "Vestuario con más vida: el DT al lado de la pizarra señalando mientras habla, el jugador que te plantea algo se para y los demás lo miran, la tele pasa el video en loop y en el banco respiran, toman agua y tienen la toalla al hombro.", "La pizarra muestra tu defensa real (6:0, 5:1 o 3:2:1) y se actualiza con lo que decidís.", "En el celular, el vestuario se acerca al que está hablando."]],
   ["2.9", "4 de diciembre de 2026", ["Vestuario nuevo en el entretiempo: pizarra con el resultado, tele con el video del primer tiempo y los siete sentados en sus casillas. El que habla se ilumina.", "Charla con más variedad: frases distintas según el resultado, y nuevos temas que te plantean los jugadores (dos exclusiones encima, el arquero que no ataja o está enchufado, el goleador rival, el pivote que no recibe).", "Arreglo: ya no aparece el cursor de texto al tocar un texto."]],
   ["2.8", "4 de diciembre de 2026", ["Informe del rival: el siete probable ahora tiene encabezado con el escudo y dos vistas, en ataque y en defensa (con el sistema y la nota defensiva de cada uno).", "Lenguaje de handball en todo el juego: lanzamientos en vez de tiros, definición por 7 metros en vez de penales, 1 contra 1 en vez de mano a mano.", "Arreglo: la barra blanca que aparecía arriba de la pizarra táctica."]],
