@@ -1807,7 +1807,7 @@ button,[data-go],[data-act]{touch-action:manipulation}
 .lr-q b{font-family:"Barlow Condensed",sans-serif;font-size:22px;color:#fff}
 .lr-q p{margin:2px 0 0;font-size:16px;color:#E8EDF2}
 .lr-opts{display:flex;flex-wrap:wrap;gap:8px}
-.lr-skip{position:absolute;right:18px;top:16px;z-index:2;background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.25)}
+.lr-skip{position:absolute;right:18px;bottom:18px;z-index:2;background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.25)}
 @media (max-width:700px){.lr-sb b{font-size:40px}.lr-box{padding:12px 14px}}
 .lr-lf.me{line-height:1;font-family:Inter,sans-serif}.lr-l b{color:#fff;font-weight:600}
 /* ===== Mejoras, qué hay de nuevo, mapa y recorrido ===== */
@@ -2028,6 +2028,13 @@ button,[data-go],[data-act]{touch-action:manipulation}
 .sc-court{padding:12px 12px 12px}.sc-court .sc-c{margin-top:4px}
 .sc-pin.def span{background:rgba(185,28,28,.6)}
 .sc-pin span{white-space:nowrap}
+
+/* sin cursor de texto ni selección al tocar textos (modo "navegación por cursor" de Edge/Chrome) */
+#app, #app *{caret-color:transparent; -webkit-user-select:none; user-select:none; -webkit-touch-callout:none}
+#app input, #app textarea, #app select, #app [contenteditable="true"]{caret-color:auto; -webkit-user-select:text; user-select:text}
+@media (max-width:700px){.lr-skip{bottom:auto;top:12px;right:12px}}
+@media (orientation:portrait){.lr-room .lr-svg{background:#101820}}
+.f-tag.blue{background:rgba(59,130,246,.2);color:#7FB2FF}
 
 </style>
 </head>
@@ -2358,10 +2365,10 @@ function stepMatch(DB, M) {
       if (dps.length > 3 && rnd() < pEx * strict * (t === 0 ? 1.07 : 0.93)) {
         const pos = pickW(dps, dps.map(p => (23 - effAttrs(DB, Def.court[p], p)[6]) * (dR.ant.has(p) ? 1.6 : 1))), pid = Def.court[pos];
         Def.two[pid] = (Def.two[pid] || 0) + 1; M.box[pid].ex++;
-        const red = Def.two[pid] >= 3 || rnd() < 0.03;
-        if (red) Def.red.push(pid);
+        const third = Def.two[pid] >= 3, red = third || rnd() < 0.03, blue = red && !third && rnd() < 0.4; // la azul es una roja directa con informe
+        if (red) Def.red.push(pid); if (blue) (Def.blue = Def.blue || []).push(pid);
         Def.excl.push({ pid, pos, until: i + 4 });
-        mEv(M, { kind: red ? "roja" : "excl", t: 1 - t, pid, third: Def.two[pid] >= 3 });
+        mEv(M, { kind: red ? "roja" : "excl", t: 1 - t, pid, third, blue });
         forced7 = rnd() < 0.3;
       }
     }
@@ -3084,7 +3091,7 @@ function moralLabel(m) { return m >= 80 ? "Muy alto" : m >= 65 ? "Bueno" : m >= 
 function newGame(ci) {
   const clubLeague = DB.clubs.map(c => c.l);
   G = { v: 2, season: START_YEAR, myClub: ci, clubLeague, S: null, lineup: null, tac: { def: "6-0", ritmo: "normal", siete: "nunca", mark: null }, history: [], last: null, ended: false, moves: null, obj: null,
-    day: 0, inbox: [], msgSeq: 1, moral: 60, train: null, pressTone: null, v: 8, conf: 60, coach: { until: START_YEAR + 1, since: START_YEAR }, jobOffers: [], fired: false, cond: {}, inj: {}, susp: {}, instr: {}, rot: "auto", intens: "media", pending: null };
+    day: 0, inbox: [], msgSeq: 1, moral: 60, train: null, pressTone: null, v: 8, conf: 60, coach: { until: START_YEAR + 1, since: START_YEAR }, jobOffers: [], fired: false, cond: {}, inj: {}, susp: {}, blueRule: 1, instr: {}, rot: "auto", intens: "media", pending: null };
   G.world = { club: {}, add: [], ovr: {}, pot: {} }; applyWorld(); populateEmptyClubs(G.world);
   G.S = newSeasonState(DB, ci, G.season, clubLeague);
   G.lineup = autoLineup(DB, ci);
@@ -3129,11 +3136,14 @@ function migrate(s) {
     }
     g.v = 8;
   }
+  // regla nueva: la roja no suspende; las suspensiones viejas (todas por roja) se levantan
+  if (!g.blueRule) { g.blueRule = 1; const had = Object.keys(g.susp || {}); g.susp = {}; (g.inbox || []).forEach(m => { if (/suspendido una fecha/.test(m.title || m.t || "")) { m.read = true; } });
+    if (had.length) { G = g; addMsg("Liga", "Suspensiones levantadas", `<p>La roja no trae fechas de suspensión: termina en ese partido. Solo la tarjeta azul, que va con informe, puede costar fechas.</p><p>${had.map(pid => esc(P(+pid)[0])).join(", ")} ${had.length > 1 ? "ya están habilitados" : "ya está habilitado"} para el próximo partido.</p>`); } }
   return g;
 }
 function migrateRaw(s) {
   if (s.v === 2) {
-    s.v = 3; s.cond = {}; s.inj = {}; s.susp = {}; s.instr = {}; s.rot = "auto"; s.intens = "media"; s.pending = null;
+    s.v = 3; s.cond = {}; s.inj = {}; s.susp = {}; s.blueRule = 1; s.instr = {}; s.rot = "auto"; s.intens = "media"; s.pending = null;
     s.tac = { siete: "nunca", mark: null, ...s.tac };
     if (s.last && s.last.events) s.last.events = s.last.events.map(e => e.kind ? e : e.type.startsWith("atajada") ? { ...e, kind: "atajada", t: 1 - e.t, gk: e.pid, pid: null, type: e.type === "atajada7" ? "7m" : "9m" } : { ...e, kind: "gol" });
     return migrateRaw(s);
@@ -4596,7 +4606,8 @@ function afterMatch(mine) {
     G.inj[pid] = { until: G.day + days, what };
     addMsg("Cuerpo médico", `${P(pid)[0]}: ${what.toLowerCase()}`, `<p>${esc(P(pid)[0])} se lesionó en el partido. Diagnóstico: <b>${esc(what.toLowerCase())}</b>.</p><p>Tiempo estimado de recuperación: <b>${days} días</b> (vuelve alrededor del ${fDateShort(dayDate(G.day + days))}).</p>`);
   });
-  info.red.forEach(pid => { G.susp[pid] = 1; addMsg("Liga", `${P(pid)[0]}, suspendido una fecha`, `<p>Por la descalificación del último partido, ${esc(P(pid)[0])} no podrá jugar la próxima fecha.</p>`); });
+  // en handball la roja termina en ese partido; solo la azul (roja con informe) trae fechas de suspensión
+  (info.blue || []).forEach(pid => { const n = Math.random() < 0.6 ? 1 : Math.random() < 0.75 ? 2 : 3; G.susp[pid] = n; addMsg("Liga", `${P(pid)[0]}: ${n === 1 ? "una fecha" : n + " fechas"} de suspensión`, `<p>El informe arbitral por la tarjeta azul del último partido llegó al comité de disciplina.</p><p>${esc(P(pid)[0])} queda suspendido <b>${n === 1 ? "una fecha" : n + " fechas"}</b>.</p>`); });
 }
 function endSeason() {
   clFinishAll(); cupFinishAll();
@@ -5171,7 +5182,7 @@ function vTrain() {
     <section class="card"><span class="kicker">ESTA SEMANA</span><div class="obj sm-obj">${STYLES[weekStyle(G.day)].n}</div><p class="sm muted">${STYLES[weekStyle(G.day)].d}. Mañana ${5.5 - dayLoad(G.day) * 0.8 >= 0 ? "recuperan" : "pierden"} alrededor de <b class="txt">${Math.abs(Math.round(5.5 - dayLoad(G.day) * 0.8))}%</b> de físico por la carga de hoy.</p>${weekStrip()}<div class="btns"><button class="btn" data-go="cal">Planificar en el calendario</button></div></section>
     <section class="card"><span class="kicker">ENFERMERÍA</span>
       ${injured.length ? injured.map(pid => injRow(pid, starters)).join("") : '<p class="sm muted">No hay lesionados.</p>'}
-      ${susp.length ? `<div class="kicker" style="margin-top:12px">SUSPENDIDOS</div>${susp.map(pid => `<div class="inf-r"><span class="face-s">${faceSVG(pid)}</span><div><b>${esc(P(pid)[0])}</b><div class="sm muted">Se pierde el próximo partido</div></div><span class="tag-r">1 fecha</span></div>`).join("")}` : ""}
+      ${susp.length ? `<div class="kicker" style="margin-top:12px">SUSPENDIDOS</div>${susp.map(pid => `<div class="inf-r"><span class="face-s">${faceSVG(pid)}</span><div><b>${esc(P(pid)[0])}</b><div class="sm muted">Tarjeta azul: suspendido por informe</div></div><span class="tag-r">${G.susp[pid] === 1 ? "1 fecha" : G.susp[pid] + " fechas"}</span></div>`).join("")}` : ""}
       ${tired.length ? `<div class="note"><span class="note-i">!</span><p>${tired.length === 1 ? "Hay un jugador cansado" : `Hay ${tired.length} jugadores cansados`}: ${tired.map(pid => esc(surname(P(pid)[0]))).join(", ")}. Si juegan, rinden menos y se pueden lesionar.</p></div>` : ""}
     </section>
     ${Object.keys(G.retrain || {}).length ? `<section class="card span2 rt-list"><span class="kicker">RECONVERSIONES DE PUESTO</span><div class="rt-rows">${Object.entries(G.retrain).map(([k, r]) => { const pid = +k, left = Math.max(1, Math.ceil(r.days * (1 - r.prog / 100))); return `<button class="rt-row" data-pl="${pid}"><span class="face-s">${faceSVG(pid)}</span><b>${esc(surname(P(pid)[0]))}</b><span class="sm">${P(pid)[2]} → ${r.to}</span><span class="rt-bar sm-bar"><i style="width:${r.prog.toFixed(1)}%"></i><span>${Math.floor(r.prog)}%</span></span><span class="sm muted">${isInj(pid) ? "en pausa" : `faltan ${left} días`}</span></button>`; }).join("")}</div></section>` : ""}
@@ -5747,7 +5758,7 @@ const SMALL_BANNER = { pasivo: ["JUEGO PASIVO", "#F5C451"], aviso: ["OJO", "#3B8
 function showEv(L, e) {
   if (e._shown) return; e._shown = true; L.shown.push(e);
   if (e.kind === "gol") L.score = e.s.slice(); if (e.kind === "gol" && e.s) L.score = [e.s[0], e.s[1]];
-  if (SMALL_BANNER[e.kind] && !L.hl && !(e.kind === "aviso" && e.t !== L.mine)) L.banner = { text: SMALL_BANNER[e.kind][0], color: SMALL_BANNER[e.kind][1], name: e.kind === "tm" || e.kind === "pasivo" ? club(e.t === 0 ? L.M.home : L.M.away).n : e.kind === "aviso" ? `Le ganan siempre el 1 vs 1 a ${surname(P(e.pid)[0])}` : P(e.pid)[0], t: 0, small: true };
+  if (SMALL_BANNER[e.kind] && !L.hl && !(e.kind === "aviso" && e.t !== L.mine)) L.banner = { text: e.blue ? "TARJETA AZUL" : SMALL_BANNER[e.kind][0], color: e.blue ? "#3B82F6" : SMALL_BANNER[e.kind][1], name: e.kind === "tm" || e.kind === "pasivo" ? club(e.t === 0 ? L.M.home : L.M.away).n : e.kind === "aviso" ? `Le ganan siempre el 1 vs 1 a ${surname(P(e.pid)[0])}` : P(e.pid)[0], t: 0, small: true };
   if (["gol", "atajada", "excl", "roja", "tm", "lesion", "cambio"].includes(e.kind)) L.dirty = true;
   if (!L.silent && !SND.muted) { if (e.kind === "gol") crowdSurge(e.t === L.mine ? 0.3 : 0.1, e.t === L.mine ? 2.6 : 1.4); else if (["excl", "roja", "tm", "lesion"].includes(e.kind)) sWhistle(); else if (e.kind === "atajada" && e.t !== L.mine) crowdSurge(0.08, 1); }
 }
@@ -5880,7 +5891,7 @@ function evLine(e, homeId, awayId, compact) {
     fuera: ["minor", e.palo ? "PALO" : "AFUERA", `${e.palo ? "¡Al palo! Lanzamiento" : "Lanzamiento desviado"} de ${nm(e.pid)}`],
     perdida: e.pasivo ? ["warn", "PASIVO", `Cobran juego pasivo${e.pid != null ? `: pierde la pelota ${nm(e.pid)}` : ""}`] : ["minor", e.rob != null ? "ROBO" : "PÉRDIDA", e.rob != null ? `${nm(e.rob)} le roba la pelota a ${nm(e.pid)}${e.siete ? " con el arco vacío" : ""}` : `Pierde la pelota ${nm(e.pid)}${e.siete ? " con el arco vacío" : ""}`],
     excl: ["warn", "2 MIN", `Exclusión para ${nm(e.pid)}`],
-    roja: ["red", "ROJA", `Descalificado ${nm(e.pid)}${e.third ? " (tercera exclusión)" : ""}`],
+    roja: e.blue ? ["blue", "AZUL", `Roja y azul para ${nm(e.pid)}: hay informe y puede perderse fechas`] : ["red", "ROJA", `Descalificado ${nm(e.pid)}${e.third ? " (tercera exclusión)" : ""}`],
     lesion: ["red", "LESIÓN", `Se lesiona ${nm(e.pid)}`],
     tm: ["info", "MINUTO", `Tiempo muerto de ${esc(club(ci).n)}`],
     duelo: e.res === "7m" ? ["warn", "1 VS 1", `${nm(e.pid)} le gana el 1 contra 1${e.d != null ? ` a ${nm(e.d)}` : ""} y le hacen falta: 7 metros`] : ["minor", "1 VS 1", `${e.d != null ? nm(e.d) : "La defensa"} le gana el 1 contra 1 a ${nm(e.pid)}`],
@@ -6438,7 +6449,7 @@ function slotPanel(pos) {
 }
 function benchPanel(pid) {
   const p = P(pid);
-  if (isInj(pid) || isSusp(pid)) return `${playerHead(pid, posShort(p[2]) + " · suplente")}<p>${statusTag(pid)}</p><p class="sm muted">${isInj(pid) ? esc(G.inj[pid].what) + ". No puede jugar hasta que le den el alta." : "Cumple una fecha de suspensión."}</p><button class="link" data-act="unbench">Volver</button>`;
+  if (isInj(pid) || isSusp(pid)) return `${playerHead(pid, posShort(p[2]) + " · suplente")}<p>${statusTag(pid)}</p><p class="sm muted">${isInj(pid) ? esc(G.inj[pid].what) + ". No puede jugar hasta que le den el alta." : `Suspendido por tarjeta azul: le ${G.susp[pid] === 1 ? "queda una fecha" : "quedan " + G.susp[pid] + " fechas"}.`}</p><button class="link" data-act="unbench">Volver</button>`;
   const best = POS_ORDER.slice().sort((a, b) => ratingAt(DB, pid, b) - ratingAt(DB, pid, a));
   return `${playerHead(pid, posShort(p[2]) + " · suplente")}${attrGrid(pid)}${seasonLine(pid)}
     <div class="divider"></div><span class="h-sub">Mandarlo a la cancha en lugar de</span>
@@ -7253,20 +7264,36 @@ function lrCtx() {
   const cap = court.filter(pid => P(pid)[2] !== "AR").sort((a, b) => P(b)[3] - P(a)[3])[0] || court[0];
   return { L, M, S, court, diff, box, cap };
 }
-// lo que plantea un jugador en la tercera parte, según cómo viene el partido
+// lo que plantea un jugador en la tercera parte: se juntan los temas que tienen sentido y sale uno
+const lrPick = a => a[Math.floor(Math.random() * a.length)];
 function lrRequest(c) {
-  const { S, court, box } = c, bench = S.avail.filter(pid => !court.includes(pid) && !S.red.includes(pid) && !S.inj.includes(pid));
+  const { S, M, L, court, box } = c, bench = S.avail.filter(pid => !court.includes(pid) && !S.red.includes(pid) && !S.inj.includes(pid));
   const posOf = pid => POS_ORDER.find(p => S.court[p] === pid), sameBench = pos => bench.filter(b => P(b)[2] === pos || (pos !== "AR" && P(b)[2] !== "AR")).sort((a, b) => (P(b)[2] === pos) - (P(a)[2] === pos) || P(b)[3] - P(a)[3])[0];
-  const tired = court.filter(pid => P(pid)[2] !== "AR" && S.en[pid] < 58).sort((a, b) => S.en[a] - S.en[b])[0];
-  if (tired != null) { const pos = posOf(tired), sub = sameBench(pos); return { pid: tired, text: `Míster, estoy fundido. Me quedan pocas piernas para el segundo tiempo.`, opts: [sub != null ? ["sub", `Descansá, entra ${surname(P(sub)[0])}`, { pos, sub }] : null, ["aguanta", "Aguantá diez minutos y vemos"], ["sigue", "Te necesito en la cancha"]].filter(Boolean) }; }
-  const hot = court.filter(pid => P(pid)[2] !== "AR" && (box(pid).g || 0) >= 5).sort((a, b) => box(b).g - box(a).g)[0];
-  if (hot != null) return { pid: hot, text: `Dámela más, míster. Hoy le entra todo y el arquero no me la saca.`, opts: [["hot", `Va a ser tu tiempo: que la busquen`], ["plan", "Seguimos el plan, que reparta"]] };
-  const cold = court.filter(pid => P(pid)[2] !== "AR" && (box(pid).t || 0) >= 4 && (box(pid).g || 0) / box(pid).t < 0.35)[0];
-  if (cold != null) { const pos = posOf(cold), sub = sameBench(pos); return { pid: cold, text: `No me sale nada, perdón. Lanzo y lanzo y no entra.`, opts: [["banca", "Tranquilo, la próxima entra"], ["exige", "Si no cambia en diez minutos, salís"], sub != null ? ["sub", `Descansá, entra ${surname(P(sub)[0])}`, { pos, sub }] : null].filter(Boolean) }; }
+  const field = court.filter(pid => P(pid)[2] !== "AR"), gk = court.find(pid => P(pid)[2] === "AR"), sn = pid => surname(P(pid)[0]);
+  const R = M.sides[1 - L.mine], rivTop = R.avail.filter(pid => (box(pid).g || 0) >= 5).sort((a, b) => box(b).g - box(a).g)[0];
+  const subOpt = (pid, txt) => { const pos = posOf(pid), sub = sameBench(pos); return sub != null ? ["sub", (txt || "Descansá, entra {s}").replace("{s}", sn(sub)), { pos, sub }] : null; };
+  const pool = [];
+  const tired = field.filter(pid => S.en[pid] < 58).sort((a, b) => S.en[a] - S.en[b])[0];
+  if (tired != null) pool.push([5, { pid: tired, text: lrPick(["Míster, estoy fundido. No sé si llego al final con estas piernas.", "Me cuesta volver a defender, estoy sin aire. Decime qué hago.", "Las piernas no me dan más. Si me tenés que sacar, lo entiendo."]), opts: [subOpt(tired), ["aguanta", "Aguantá diez minutos y vemos"], ["sigue", "Te necesito en la cancha"]].filter(Boolean) }]);
+  const hot = field.filter(pid => (box(pid).g || 0) >= 5).sort((a, b) => box(b).g - box(a).g)[0];
+  if (hot != null) pool.push([4, { pid: hot, text: lrPick([`Llevo ${box(hot).g}, míster. Hoy le entra todo, que me la sigan dando.`, "Le tengo tomada la mano al arquero. Búsquenme a mí en el segundo tiempo.", "Estoy encendido. Si me la dan en carrera, la meto."]), opts: [["hot", "Va a ser tu tiempo: que la busquen"], ["plan", "Seguimos el plan, que reparta"]] }]);
+  const cold = field.filter(pid => (box(pid).t || 0) >= 4 && (box(pid).g || 0) / box(pid).t < 0.35)[0];
+  if (cold != null) pool.push([4, { pid: cold, text: lrPick([`${box(cold).g} de ${box(cold).t}… No me sale nada, perdón.`, "Lanzo y lanzo y no entra. Tengo la cabeza a mil.", "El arquero me está leyendo todo. No sé qué hacer."]), opts: [["banca", "Tranquilo, la próxima entra"], ["exige", "Si no cambia en diez minutos, salís"], subOpt(cold)].filter(Boolean) }]);
+  const two = field.filter(pid => (box(pid).ex || 0) >= 2)[0];
+  if (two != null) pool.push([6, { pid: two, text: lrPick(["Tengo dos exclusiones, míster. Una más y me voy a las tribunas.", "Ya me sacaron dos veces. Si sigo marcando así, me quedo afuera."]), opts: [subOpt(two, "Descansá un rato, entra {s}"), ["cuidate", "Seguí, pero marcá con las manos arriba"], ["riesgo", "Jugá como siempre, te banco"]].filter(Boolean) }]);
+  if (gk != null) { const g = box(gk), pct = g.sf ? g.sv / g.sf : 0;
+    if (g.sf >= 8 && pct >= 0.38) pool.push([3, { pid: gk, text: lrPick(["Los estoy viendo todos. Si cierran el centro y los dejan lanzar de 9 metros, se los saco.", "Atrás estoy bien. Necesito que no me dejen al pivote solo, el resto es mío."]), opts: [["def", "Pasamos a 6:0, que lancen de lejos", { def: "6-0" }], ["plan", "Seguimos igual, que funciona"]] }]);
+    if (g.sf >= 8 && pct < 0.2) { const alt = bench.find(b => P(b)[2] === "AR"); pool.push([4, { pid: gk, text: lrPick(["No estoy encontrando ninguna, míster. Perdón.", "Me están entrando todas. No le agarro la mano a ninguno."]), opts: [alt != null ? ["sub", `Cambio de arquero: entra ${sn(alt)}`, { pos: "AR", sub: alt }] : null, ["banca", "Seguís vos. La próxima la sacás"]].filter(Boolean) }]); } }
+  if (rivTop != null) { const who = field.slice().sort((a, b) => P(b)[4] - P(a)[4])[0] || c.cap, sys = S.tac.def === "5-1" ? "3-2-1" : "5-1";
+    pool.push([4, { pid: who, text: lrPick([`El ${P(rivTop)[7] || ""} de ellos ya lleva ${box(rivTop).g}. ¿Salimos a tomarlo más arriba?`, `${sn(rivTop)} nos está lastimando. Lanza cómodo cada vez que la toca.`]).replace("El  de", "Uno de"), opts: [["def", `Pasamos a ${sys.replace("-", ":")} y lo vamos a buscar`, { def: sys }], ["plan", "Que lance él, cerramos al resto"]] }]); }
+  const piv = court.find(pid => P(pid)[2] === "PI" || posOf(pid) === "PI");
+  if (piv != null && (box(piv).t || 0) <= 1) pool.push([2, { pid: piv, text: lrPick(["Estoy solo adentro y no me llega una pelota. Búsquenme más.", "Atrás me pegan todo el partido y adelante no la toco. Tírenme alguna."]), opts: [["hot", "Tienen razón: más juego con el pivote"], ["plan", "Abrí espacios, el gol va a llegar por afuera"]] }]);
   const eager = bench.filter(pid => !(box(pid).on > 0) && P(pid)[2] !== "AR").sort((a, b) => P(b)[3] - P(a)[3])[0];
-  if (eager != null) { const pos = POS_ORDER.find(p => P(S.court[p] || 0) && P(S.court[p])[2] === P(eager)[2]) || POS_ORDER.find(p => p !== "AR" && S.court[p] != null); return { pid: eager, text: `Estoy listo, míster. Si me necesita, meteme que entro con todo.`, opts: [["sub", `Entrás de arranque por ${surname(P(S.court[pos])[0])}`, { pos, sub: eager }], ["espera", "Esperá tu momento"]] }; }
+  if (eager != null) { const pos = POS_ORDER.find(p => P(S.court[p] || 0) && P(S.court[p])[2] === P(eager)[2]) || POS_ORDER.find(p => p !== "AR" && S.court[p] != null);
+    pool.push([2, { pid: eager, text: lrPick(["Estoy listo, míster. Si me necesita, entro con todo.", "Desde afuera se ve que por la derecha hay lugar. Déjeme probar.", "Hace semanas que espero esto. Deme diez minutos."]), opts: [["sub", `Entrás de arranque por ${sn(S.court[pos])}`, { pos, sub: eager }], ["espera", "Esperá tu momento"]] }]); }
   const alt = S.tac.def === "6-0" ? "5-1" : "6-0";
-  return { pid: c.cap, text: `¿Cómo seguimos atrás? La ${S.tac.def} está aguantando, pero se puede ajustar.`, opts: [["def", `Pasamos a ${alt}`, { def: alt }], ["plan", `Seguimos con la ${S.tac.def}`]] };
+  pool.push([1, { pid: c.cap, text: lrPick([`¿Cómo seguimos atrás? La ${S.tac.def.replace("-", ":")} aguanta, pero se puede ajustar.`, "Estamos llegando tarde a las ayudas. ¿Cambiamos algo atrás?"]), opts: [["def", `Pasamos a ${alt.replace("-", ":")}`, { def: alt }], ["plan", `Seguimos con la ${S.tac.def.replace("-", ":")}`]] }]);
+  let r = Math.random() * pool.reduce((a, x) => a + x[0], 0); for (const [w, q] of pool) { r -= w; if (r <= 0) return q; } return pool[0][1];
 }
 function lockerStart() {
   const L = UI.live; if (!L || L.lr || L.silent || document.getElementById("lr-ov")) return;
@@ -7279,10 +7306,78 @@ function lockerStart() {
   if (!SND.muted) { crowdSurge(0.06, 1.5); }
   setTimeout(() => { if (UI.live && UI.live.lr && document.getElementById("lr-ov")) lockerRoom(); }, 2600);
 }
-function lockerScene() {
-  const c = lrCtx(), mine = c.L.mine === 0 ? c.M.home : c.M.away, [c1, c2] = clubColors(mine);
-  const hang = c.court.slice(0, 7).map((pid, i) => `<g transform="translate(${70 + i * 122} 70)"><rect x="-50" y="-30" width="100" height="250" fill="${i % 2 ? "#1B2733" : "#1F2C39"}"/><rect x="-50" y="-30" width="100" height="16" fill="${c1}"/><foreignObject x="-34" y="0" width="68" height="68">${jerseySVG(pid, 68)}</foreignObject><text x="0" y="112" text-anchor="middle" fill="#AAB6C2" font-size="13" font-weight="700" font-family="Inter,sans-serif">${esc(surname(P(pid)[0]).toUpperCase().slice(0, 11))}</text><rect x="-40" y="190" width="80" height="6" fill="#0E151C"/></g>`).join("");
-  return `<svg class="lr-svg" viewBox="0 0 900 340" preserveAspectRatio="xMidYMid slice"><rect width="900" height="340" fill="#121B24"/>${hang}<rect y="262" width="900" height="26" fill="#3A2A1C"/><rect y="288" width="900" height="52" fill="#0B1117"/><rect x="0" y="262" width="900" height="4" fill="${c2}" opacity=".6"/><g transform="translate(18 18)"><rect width="122" height="70" fill="#E9EEF2"/><text x="61" y="26" text-anchor="middle" font-family="Barlow Condensed,sans-serif" font-weight="700" font-size="18" fill="#13202D">2.º TIEMPO</text><text x="61" y="56" text-anchor="middle" font-family="Barlow Condensed,sans-serif" font-weight="700" font-size="26" fill="${c.diff >= 0 ? "#15803D" : "#B91C1C"}">${c.L.score[c.L.mine]}–${c.L.score[1 - c.L.mine]}</text></g></svg>`;
+function lockerScene(who) {
+  const c = lrCtx(), mine = c.L.mine === 0 ? c.M.home : c.M.away, [c1, c2, sty] = clubKit(mine), n1 = ink(c1), S = c.S;
+  const sc = `${c.L.score[c.L.mine]}–${c.L.score[1 - c.L.mine]}`, st = c.L.lr || {}, dtTalk = who == null;
+  const note = S.tac.ritmo === "rapido" ? "+ RITMO · CORRER" : S.tac.ritmo === "lento" ? "ATAQUE LARGO" : c.diff > 2 ? "NO AFLOJAR" : c.diff < -2 ? "PACIENCIA · 1 x 1" : "CERRAR CENTRO";
+  const SKIN = ["#F1C9A5", "#E0AC84", "#C68B5E", "#8D5A3B", "#6B4128", "#F5D6B8"], HAIR = ["#1C1410", "#3A2416", "#6B4A2B", "#B98B4E", "#0E0E0E"];
+  const seven = c.court.slice(0, 7), X0 = 196, DX = 108, xOf = i => X0 + i * DX, wi = seven.indexOf(who), wx = wi >= 0 ? xOf(wi) : 92;
+  const BC = "Barlow Condensed,sans-serif";
+  // casillas de fondo
+  const backs = seven.map((pid, i) => { const x = xOf(i), p = P(pid), on = who === pid, nm = surname(p[0]).toUpperCase(), fs = nm.length > 10 ? 10 : 12;
+    return `<g transform="translate(${x} 0)"><rect x="-52" y="132" width="104" height="160" fill="#16202A"/><rect x="-48" y="152" width="96" height="140" fill="${on ? "#2A3D50" : "#1C2833"}"/>
+      <rect x="-52" y="132" width="104" height="18" fill="${c1}"/><text x="0" y="145" text-anchor="middle" font-family="${BC}" font-weight="700" font-size="${fs}" fill="${n1}">${esc(nm.slice(0, 14))} · ${esc(String(p[7] || ""))}</text>
+      <circle cx="-32" cy="164" r="3" fill="#7C8894"/><path d="M-38 166 h12 v30 l-6 4 -6 -4z" fill="${c2}" opacity=".5"/>${on ? `<rect x="-48" y="152" width="96" height="140" fill="url(#lrlight)"/>` : ""}</g>`; }).join("");
+  // jugadores: el que habla se para, los demás lo miran
+  const body = (sk, hr, jc, jn, num, short, opt) => {
+    const look = opt.look || 0, up = opt.stand ? -44 : 0, legTop = opt.stand ? 250 : 292, legH = 348 - legTop;
+    const eyes = `<circle cx="${-5 + look}" cy="${189 + up}" r="1.6" fill="#1A1410"/><circle cx="${5 + look}" cy="${189 + up}" r="1.6" fill="#1A1410"/>`;
+    const towel = opt.towel ? `<path d="M-26 -62 Q-16 -68 -6 -64 L-9 -8 L-24 -6Z" fill="#F2F4F6"/><path d="M-24 -16 L-9 -18" stroke="${c1}" stroke-width="3"/><path d="M-24 -11 L-9 -13" stroke="${c1}" stroke-width="2"/>` : "";
+    const bottle = opt.bottle ? `<g><rect x="27" y="-4" width="8" height="20" rx="2" fill="${c2}"/><rect x="28.5" y="-8" width="5" height="5" fill="#ddd"/><animateTransform attributeName="transform" type="translate" values="0 0;0 0;-6 -30;-6 -30;0 0" keyTimes="0;.6;.7;.85;1" dur="${opt.dur * 2}s" repeatCount="indefinite"/></g>` : "";
+    return `<rect x="-19" y="${legTop}" width="12" height="${legH}" rx="4" fill="${sk}"/><rect x="7" y="${legTop}" width="12" height="${legH}" rx="4" fill="${sk}"/>
+      <rect x="-20" y="318" width="14" height="30" fill="#F1F3F5"/><rect x="6" y="318" width="14" height="30" fill="#F1F3F5"/>
+      <rect x="-24" y="346" width="20" height="9" rx="4" fill="#20262E"/><rect x="4" y="346" width="20" height="9" rx="4" fill="#20262E"/>
+      <g transform="translate(0 ${up})"><g><animateTransform attributeName="transform" type="translate" values="0 0;0 -1.6;0 0" dur="${opt.dur}s" repeatCount="indefinite"/>
+      <rect x="-24" y="270" width="48" height="26" rx="5" fill="${short}"/>
+      <g transform="translate(0 270)"><path d="M-25 -60 Q0 -68 25 -60 L27 2 L-27 2Z" fill="${jc}"/>${sty === "v" ? `<rect x="-6" y="-63" width="12" height="65" fill="${c2}"/>` : sty === "h" ? `<rect x="-26" y="-12" width="53" height="7" fill="${c2}"/>` : ""}
+        <text x="0" y="-26" text-anchor="middle" font-family="${BC}" font-weight="700" font-size="22" fill="${jn}">${esc(String(num))}</text>${towel}
+        <rect x="-35" y="-58" width="11" height="44" rx="5" fill="${jc}"/><rect x="24" y="-58" width="11" height="44" rx="5" fill="${jc}"/>
+        <rect x="-34" y="-16" width="9" height="26" rx="4" fill="${sk}"/><rect x="25" y="-16" width="9" height="26" rx="4" fill="${sk}"/>${bottle}</g>
+      <rect x="-6" y="196" width="12" height="10" fill="${sk}"/><circle cx="${look * 0.4}" cy="186" r="15" fill="${sk}"/><path d="M${-15 + look * 0.4} 184 Q${-15 + look * 0.4} 168 ${look * 0.4} 168 Q${15 + look * 0.4} 168 ${15 + look * 0.4} 184 Q${8 + look * 0.4} 175 ${-15 + look * 0.4} 184Z" fill="${hr}"/></g>
+      </g>${eyes}`;
+  };
+  const lock = seven.map((pid, i) => {
+    const x = xOf(i), p = P(pid), r = seedRnd(pid * 7 + 11), sk = SKIN[Math.floor(r() * SKIN.length)], hr = HAIR[Math.floor(r() * HAIR.length)], gk = p[2] === "AR", on = who === pid;
+    const look = on ? 0 : Math.max(-5, Math.min(5, (wx - x) / 20));
+    return `<g transform="translate(${x} 0)">${body(sk, hr, gk ? "#2B2F36" : c1, gk ? "#F2C12E" : n1, p[7] || "", gk ? "#2B2F36" : c2, { stand: on, look, towel: i % 3 === 0 && !gk, bottle: i % 3 === 1, dur: 2.6 + r() * 1.6 })}
+      ${on ? `<ellipse cx="0" cy="358" rx="46" ry="7" fill="var(--accent)" opacity=".5"/>` : ""}</g>`; }).join("");
+  // el DT al lado de la pizarra
+  const dt = `<g transform="translate(92 0)"><rect x="-17" y="236" width="14" height="112" rx="4" fill="#1D232B"/><rect x="3" y="236" width="14" height="112" rx="4" fill="#1D232B"/>
+    <rect x="-22" y="346" width="20" height="9" rx="4" fill="#0E0E0E"/><rect x="2" y="346" width="20" height="9" rx="4" fill="#0E0E0E"/>
+    <path d="M-27 172 Q0 164 27 172 L28 244 L-28 244Z" fill="#232C36"/><path d="M-8 168 L0 186 L8 168" fill="#E9EEF2"/><rect x="10" y="180" width="10" height="10" rx="2" fill="${c1}"/>
+    <rect x="-29" y="172" width="11" height="58" rx="5" fill="#232C36"/><rect x="-28" y="226" width="9" height="12" rx="4" fill="#E0AC84"/>
+    ${dtTalk ? `<g transform="rotate(50 24 174)"><rect x="18" y="108" width="11" height="68" rx="5" fill="#232C36"/><rect x="19" y="98" width="9" height="13" rx="4" fill="#E0AC84"/><animateTransform attributeName="transform" type="rotate" values="50 24 174;42 24 174;50 24 174" dur="1.6s" repeatCount="indefinite"/></g>` : `<rect x="18" y="172" width="11" height="58" rx="5" fill="#232C36"/><rect x="19" y="226" width="9" height="12" rx="4" fill="#E0AC84"/>`}
+    <rect x="-6" y="150" width="12" height="18" fill="#E0AC84"/><circle cx="-2" cy="140" r="16" fill="#E0AC84"/><path d="M-18 138 Q-16 120 0 121 Q15 122 14 136 Q4 128 -18 138Z" fill="#5A5048"/><circle cx="-8" cy="142" r="1.6" fill="#1A1410"/><circle cx="2" cy="142" r="1.6" fill="#1A1410"/>
+    ${dtTalk ? `<ellipse cx="0" cy="358" rx="42" ry="7" fill="var(--accent)" opacity=".5"/>` : ""}</g>`;
+  // pizarra con tu sistema defensivo real
+  const DEFX = { "6-0": [[22, 84], [44, 66], [70, 58], [96, 58], [120, 66], [140, 84]], "5-1": [[22, 84], [46, 68], [82, 62], [116, 68], [140, 84], [82, 36]], "3-2-1": [[30, 84], [82, 70], [134, 84], [52, 52], [112, 52], [82, 30]] }[S.tac.def] || [];
+  const board = `<g transform="translate(150 14)"><rect width="250" height="110" rx="3" fill="#B8C0C8"/><rect x="5" y="5" width="240" height="100" fill="#F6F7F4"/>
+    <path d="M18 98 A64 64 0 0 1 146 98" fill="none" stroke="#3A70B8" stroke-width="1.6"/><path d="M8 98 H156" stroke="#3A70B8" stroke-width="1.6"/><path d="M68 98 v-4 h28 v4" fill="none" stroke="#3A70B8" stroke-width="1.6"/>
+    <g font-family="${BC}" font-weight="700" font-size="14" fill="#C0392B">${DEFX.map(([x, y]) => `<text x="${x}" y="${y}" text-anchor="middle">X</text>`).join("")}</g>
+    <text x="14" y="20" font-family="${BC}" font-weight="700" font-size="12" fill="#13202D">DEF ${esc(S.tac.def.replace("-", ":"))}</text>
+    <text x="200" y="34" text-anchor="middle" font-family="${BC}" font-weight="700" font-size="16" fill="#13202D">2.º T</text>
+    <text x="200" y="66" text-anchor="middle" font-family="${BC}" font-weight="700" font-size="30" fill="${c.diff >= 0 ? "#15803D" : "#B91C1C"}">${sc}</text>
+    <text x="200" y="92" text-anchor="middle" font-family="${BC}" font-weight="700" font-size="11" fill="#C0392B">${note}</text>
+    <rect x="100" y="106" width="40" height="5" rx="2" fill="#2B3440"/></g>`;
+  // tele: un loop corto del primer tiempo
+  const mv = (x, y, dx, dy, d, fill, extra = "") => `<circle cx="${x}" cy="${y}" r="4" fill="${fill}" ${extra}><animate attributeName="cx" values="${x};${x + dx};${x}" dur="${d}s" repeatCount="indefinite"/><animate attributeName="cy" values="${y};${y + dy};${y}" dur="${d}s" repeatCount="indefinite"/></circle>`;
+  const tv = `<g transform="translate(626 14)"><rect x="112" y="-14" width="22" height="16" fill="#2B3440"/><rect width="248" height="114" rx="4" fill="#06090C"/><rect x="6" y="6" width="236" height="94" fill="#1E6B3E"/>
+    <rect x="6" y="6" width="236" height="94" fill="url(#lrtv)"/><path d="M60 100 A70 70 0 0 1 190 100" fill="none" stroke="#fff" stroke-width="1.2" opacity=".75"/><path d="M90 100 A40 40 0 0 1 160 100" fill="none" stroke="#fff" stroke-width="1.2" stroke-dasharray="4 4" opacity=".6"/><rect x="108" y="96" width="34" height="4" fill="#fff" opacity=".8"/>
+    ${mv(70, 60, 10, 8, 4, c1, 'stroke="#fff" stroke-width="1"')}${mv(100, 44, 12, 10, 4, c1, 'stroke="#fff" stroke-width="1"')}${mv(140, 40, -8, 14, 4, c1, 'stroke="#fff" stroke-width="1"')}${mv(172, 56, -10, 10, 4, c1, 'stroke="#fff" stroke-width="1"')}${mv(124, 72, 0, 6, 4, c1, 'stroke="#fff" stroke-width="1"')}
+    ${mv(96, 80, 6, 2, 4, "#E9EEF2")}${mv(122, 84, 4, -2, 4, "#E9EEF2")}${mv(150, 80, -6, 2, 4, "#E9EEF2")}
+    <circle r="2.6" fill="#F2C12E"><animateMotion dur="4s" repeatCount="indefinite" path="M100 44 Q120 30 140 40 Q150 70 125 96" keyPoints="0;.55;1" keyTimes="0;.6;1" calcMode="linear"/></circle>
+    <rect x="12" y="12" width="40" height="13" rx="2" fill="rgba(0,0,0,.55)"/><circle cx="20" cy="18.5" r="3" fill="#E5484D"><animate attributeName="opacity" values="1;.2;1" dur="1.2s" repeatCount="indefinite"/></circle><text x="38" y="22" text-anchor="middle" font-family="Inter,sans-serif" font-weight="700" font-size="8" fill="#fff">VIDEO</text>
+    <rect x="6" y="100" width="236" height="8" fill="#11161C"/><rect x="6" y="100" width="236" height="3" fill="var(--accent)" transform-origin="6 100"><animateTransform attributeName="transform" type="scale" values="0 1;1 1" dur="4s" repeatCount="indefinite"/></rect>
+    <text x="236" y="22" text-anchor="end" font-family="Inter,sans-serif" font-weight="700" font-size="8" fill="#fff" opacity=".85">1.er T · ${Math.max(1, Math.round(c.L.sec / 60) - 3)}'</text></g>`;
+  const portrait = innerWidth < innerHeight, vb = portrait ? `${Math.round(Math.max(0, Math.min(900 - 300, wx - 150)))} 110 300 262` : "0 -90 900 462";
+  return `<svg class="lr-svg" viewBox="${vb}" preserveAspectRatio="xMidYMax slice"><defs><linearGradient id="lrtv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".08"/><stop offset="1" stop-color="#000" stop-opacity=".25"/></linearGradient><radialGradient id="lrlight" cx=".5" cy="0" r=".9"><stop offset="0" stop-color="#FFF4DC" stop-opacity=".16"/><stop offset="1" stop-color="#FFF4DC" stop-opacity="0"/></radialGradient></defs>
+    <rect y="-90" width="900" height="462" fill="#101820"/><rect y="-90" width="900" height="222" fill="#18232E"/><rect y="-90" width="900" height="16" fill="#0E151C"/>${Array.from({ length: 30 }, (_, i) => `<path d="M${i * 30} -90 V132" stroke="#000" stroke-opacity=".18"/>`).join("")}
+    <rect y="128" width="900" height="4" fill="${c1}" opacity=".7"/>
+    <g transform="translate(512 66)"><circle r="40" fill="#0E151C" stroke="${c1}" stroke-width="3"/><foreignObject x="-26" y="-26" width="52" height="52">${badge(mine, 52)}</foreignObject></g>
+    <text x="512" y="122" text-anchor="middle" font-family="${BC}" font-weight="700" font-size="11" letter-spacing="3" fill="#AAB6C2">${esc(club(mine).n.toUpperCase())}</text>
+    ${board}${tv}<rect x="10" y="132" width="132" height="160" fill="#131C25"/>${backs}
+    <rect y="298" width="900" height="74" fill="#0A0F14"/><rect x="142" y="284" width="758" height="12" fill="#7A5434"/><rect x="142" y="284" width="758" height="3" fill="#A27650"/><rect x="142" y="296" width="758" height="6" fill="#3E2A1A"/>${dt}${lock}
+    <rect y="356" width="900" height="16" fill="#0B1117"/><rect y="-90" width="900" height="462" fill="url(#lrlight)"/></svg>`;
 }
 function lockerRoom() {
   const ov = document.getElementById("lr-ov"); if (!ov) return; const L = UI.live, st = L.lr, c = lrCtx();
@@ -7293,7 +7388,7 @@ function lockerRoom() {
   else if (st.step === 1) { who = null; const top = c.court.filter(pid => P(pid)[2] !== "AR").sort((a, b) => (c.box(b).g || 0) - (c.box(a).g || 0))[0]; text = "Ahora, lo táctico. ¿Qué ajustás para el segundo tiempo?"; opts = [["ritmo", "Más ritmo y contraataque"], ["cerrar", "Cerrar atrás y bajar el ritmo"], ["figura", `Jugar para ${surname(P(top)[0])}`, { pid: top }], ["igual", "Mismo plan"]]; }
   else { st.req = st.req || lrRequest(c); who = st.req.pid; text = st.req.text; opts = st.req.opts; }
   const log = st.log.map(([w, t, good]) => `<div class="lr-l ${good > 0 ? "ok" : good < 0 ? "bad" : ""}">${w != null ? `<span class="lr-lf">${jerseySVG(w, 26)}</span>` : `<span class="lr-lf me">DT</span>`}<span>${w != null ? `<b>${esc(surname(P(w)[0]))}:</b> ` : ""}${t}</span></div>`).join("");
-  room.innerHTML = `${lockerScene()}<div class="lr-box"><div class="lr-steps">${[0, 1, 2].map(i => `<i class="${i < st.step ? "done" : i === st.step ? "on" : ""}"></i>`).join("")}<span>${["La charla", "El ajuste", "Habla un jugador"][Math.min(2, st.step)]}</span></div>
+  room.innerHTML = `${lockerScene(who)}<div class="lr-box"><div class="lr-steps">${[0, 1, 2].map(i => `<i class="${i < st.step ? "done" : i === st.step ? "on" : ""}"></i>`).join("")}<span>${["La charla", "El ajuste", "Habla un jugador"][Math.min(2, st.step)]}</span></div>
     <div class="lr-log">${log}</div>
     ${st.step < 3 ? `<div class="lr-q">${who != null ? `<span class="lr-face">${jerseySVG(who, 56)}</span>` : ""}<div><b>${who != null ? esc(P(who)[0]) : "Tu charla"}</b><p>${esc(text)}</p></div></div><div class="lr-opts">${opts.map(([k, l], i) => `<button class="btn ${i ? "ghost" : ""}" data-lr="${k}" data-i="${i}">${esc(l)}</button>`).join("")}</div>`
     : `<div class="lr-opts"><button class="btn" data-act="lrout">Volver a la cancha</button></div>`}</div>`;
@@ -7303,9 +7398,11 @@ function lockerPick(k, i) {
   const L = UI.live, st = L.lr, c = lrCtx(), S = c.S; if (!st) return;
   if (st.step === 0) {
     const sc = talkScore(k, { phase: "ht", score: c.diff }); S.tac.bonus = (S.tac.bonus || 0) + sc * 0.015; const up = talkReact(sc, c.court);
-    st.log.push([null, `«${TALK_HT[k]}».`, 0]);
-    const capLine = sc > 0 ? ["Vamos, muchachos, que lo damos vuelta en la cancha.", "Bien dicho. Nadie afloja.", "Escucharon al míster. Salimos a comerlos."][Math.floor(Math.random() * 3)] : sc < 0 ? ["Así no ayuda, míster.", "No estamos jugando tan mal como para eso.", "Bueno… lo hablamos después."][Math.floor(Math.random() * 3)] : "Entendido. A seguir.";
-    st.log.push([c.cap, capLine + (up.length ? ` (${up.slice(0, 2).map(pid => surname(P(pid)[0])).join(" y ")} ${up.length > 1 ? "quedaron molestos" : "quedó molesto"})` : ""), sc]);
+    const LRSAY = { felicitar: c.diff >= 0 ? ["Muy bien, muchachos. Así se juega.", "Esto es lo que entrenamos. Sigan así."] : ["Estamos jugando bien, el resultado va a llegar.", "Me gusta lo que veo. Ahora a dar vuelta el marcador."], pedir: ["Da para más. Quiero otra intensidad atrás.", "Treinta minutos. Quiero ver hambre en cada pelota."], calmar: ["Tranquilos. Respiren y hagamos lo nuestro.", "Cabeza fría. Pase seguro y paciencia."], enojarse: ["¡Esto no es lo que hablamos en la semana!", "¡Así no! Están regalando cada pelota."] };
+    st.log.push([null, `«${lrPick(LRSAY[k] || [TALK_HT[k]])}»`, 0]);
+    const capLine = sc > 0 ? lrPick(c.diff < 0 ? ["Vamos, muchachos, que esto se da vuelta.", "Escucharon al míster. Salimos a comerlos.", "Una pelota a la vez. Lo damos vuelta."] : ["Bien dicho. Nadie afloja.", "Escucharon. Treinta minutos más así.", "Vamos, que esto todavía no terminó."]) : sc < 0 ? ["Así no ayuda, míster.", "No estamos jugando tan mal como para eso.", "Bueno… lo hablamos después."][Math.floor(Math.random() * 3)] : lrPick(["Entendido. A seguir.", "Ok. Vamos.", "Bueno, a la cancha."]);
+    st.log.push([c.cap, capLine, sc]);
+    if (up.length) st.log.push([up[0], up.length > 1 ? `Se queda callado. ${surname(P(up[1])[0])} tampoco dice nada.` : lrPick(["Se queda callado en su casilla.", "Mira el piso. No le gustó."]), -1]);
     L.htalk = `«${TALK_HT[k]}». ${reactText(sc, up)}`;
   } else if (st.step === 1) {
     const o = [["ritmo", "Más ritmo y contraataque"], ["cerrar", "Cerrar atrás y bajar el ritmo"], ["figura", ""], ["igual", "Mismo plan"]];
@@ -7320,12 +7417,14 @@ function lockerPick(k, i) {
     if (k === "sub") { const ok = subIn(DB, L.M, L.mine, arg.pos, arg.sub, false); if (ok) { pullEvents(L); syncTeams(L); } pmAdd(arg.sub, 3); ans = ok ? (arg.sub === pid ? "¡Gracias! No lo voy a defraudar." : "Gracias, míster. Desde afuera también empujo.") : "No se puede hacer ese cambio ahora."; g = ok ? 1 : 0; }
     else if (k === "aguanta") { pmAdd(pid, 1); ans = "Hago lo que pueda."; }
     else if (k === "sigue") { const t = temple(pid); pmAdd(pid, t < 0.4 ? -3 : 1); ans = t < 0.4 ? "Bueno… si usted lo dice." : "Entonces dejo todo."; g = t < 0.4 ? -1 : 1; }
-    else if (k === "hot") { pmAdd(pid, 3); S.tac.bonus = (S.tac.bonus || 0) + 0.008; ans = "¡Eso! Pásenmela."; g = 1; }
-    else if (k === "plan") { pmAdd(pid, -1); ans = "Está bien, el equipo primero."; }
-    else if (k === "banca") { pmAdd(pid, 4); ans = "Gracias, míster. Lo necesitaba."; g = 1; }
+    else if (k === "hot") { pmAdd(pid, 3); S.tac.bonus = (S.tac.bonus || 0) + 0.008; ans = lrPick(["¡Eso! Pásenmela.", "No se va a arrepentir.", "Vamos a buscarlo."]); g = 1; }
+    else if (k === "plan") { pmAdd(pid, -1); ans = lrPick(["Está bien, el equipo primero.", "Usted manda, míster.", "Bueno. Confío en el plan."]); }
+    else if (k === "banca") { pmAdd(pid, 4); ans = lrPick(["Gracias, míster. Lo necesitaba.", "Gracias por bancarme. La próxima es adentro.", "Me saco esto de la cabeza y vuelvo."]); g = 1; }
     else if (k === "exige") { pmAdd(pid, temple(pid) < 0.4 ? -3 : 1); S.tac.bonus = (S.tac.bonus || 0) + 0.004; ans = temple(pid) < 0.4 ? "…Ok." : "Entendido. Voy a cambiar."; g = temple(pid) < 0.4 ? -1 : 1; }
     else if (k === "espera") { pmAdd(pid, -2); ans = "Está bien. Acá estoy si me necesita."; g = -1; }
-    else if (k === "def") { S.tac.def = arg.def; S.manual = true; ans = `Listo, pasamos a ${arg.def}.`; }
+    else if (k === "def") { S.tac.def = arg.def; S.manual = true; ans = lrPick([`Listo, pasamos a ${arg.def.replace("-", ":")}.`, `Dale. Les aviso a los de atrás: ${arg.def.replace("-", ":")}.`]); }
+    else if (k === "cuidate") { pmAdd(pid, 2); S.tac.bonus = (S.tac.bonus || 0) - 0.002; ans = lrPick(["Entendido. Manos arriba y piernas.", "Ok, sin manotazos."]); g = 1; }
+    else if (k === "riesgo") { pmAdd(pid, 3); ans = lrPick(["Gracias, míster. No lo dejo tirado.", "Así me gusta. Voy con todo."]); g = 1; }
     st.log.push([pid, ans, g]);
   }
   st.step++; save(); lockerRoom();
@@ -7592,8 +7691,10 @@ function vRival() {
   </div>`;
 }
 // ---------- MEJORAS Y ACTUALIZACIONES ----------
-const GAME_VER = "2.8";
+const GAME_VER = "3.0";
 const CHANGELOG = [
+  ["3.0", "4 de diciembre de 2026", ["Rojas y azules como en el handball: la roja termina en ese partido y no suspende. La tarjeta azul va con informe y puede costar de una a tres fechas. Las suspensiones por roja que tenías se levantaron.", "Vestuario con más vida: el DT al lado de la pizarra señalando mientras habla, el jugador que te plantea algo se para y los demás lo miran, la tele pasa el video en loop y en el banco respiran, toman agua y tienen la toalla al hombro.", "La pizarra muestra tu defensa real (6:0, 5:1 o 3:2:1) y se actualiza con lo que decidís.", "En el celular, el vestuario se acerca al que está hablando."]],
+  ["2.9", "4 de diciembre de 2026", ["Vestuario nuevo en el entretiempo: pizarra con el resultado, tele con el video del primer tiempo y los siete sentados en sus casillas. El que habla se ilumina.", "Charla con más variedad: frases distintas según el resultado, y nuevos temas que te plantean los jugadores (dos exclusiones encima, el arquero que no ataja o está enchufado, el goleador rival, el pivote que no recibe).", "Arreglo: ya no aparece el cursor de texto al tocar un texto."]],
   ["2.8", "4 de diciembre de 2026", ["Informe del rival: el siete probable ahora tiene encabezado con el escudo y dos vistas, en ataque y en defensa (con el sistema y la nota defensiva de cada uno).", "Lenguaje de handball en todo el juego: lanzamientos en vez de tiros, definición por 7 metros en vez de penales, 1 contra 1 en vez de mano a mano.", "Arreglo: la barra blanca que aparecía arriba de la pizarra táctica."]],
   ["2.7", "4 de diciembre de 2026", ["Informe del rival: su siete probable dibujado en la cancha, fortalezas y debilidades comparadas con el resto de la liga, y consejos para jugarle.", "Desarrollo: grupo de hasta 6 jugadores jóvenes o chicos de la cantera que entrenan doble turno y mejoran más rápido.", "Préstamos: mandá a un joven a otro club para que sume minutos; vuelve a fin de temporada.", "Los jóvenes sin minutos piden jugar o irse a préstamo, y los juveniles destacados piden subir.", "Enfermería: elegís el tratamiento de cada lesionado (normal, intensivo o infiltrarlo) y podés sacarlo del siete con un toque. El aviso rojo se va cuando decidís."]],
   ["2.6", "4 de diciembre de 2026", ["Selecciones: fechas IHF en noviembre y marzo, y Mundial o Europeo en enero. Tus convocados se van, vuelven cansados, a veces lesionados, y con el ánimo según cómo les fue.", "Mercado: búsqueda por nacionalidad.", "Clásicos: más gente en la cancha, más presión y más peso en la prensa, el vestuario y la directiva.", "Historia del club: títulos, goleadores históricos, récords, clásicos y tus temporadas.", "Rumores de pase: la prensa dice que un club quiere a tu jugador y vos decidís qué responder.", "Final Four europea con el mapa de Europa y los cuatro clubes viajando a la sede.", "Tiempo muerto con un minuto para tres decisiones: el mensaje, la defensa y el ataque (jugada o 7 contra 6). Ahora pesa más en el partido."]],
