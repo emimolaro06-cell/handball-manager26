@@ -2076,11 +2076,41 @@ button,[data-go],[data-act]{touch-action:manipulation}
 .ced-f{display:flex;flex-direction:column;gap:10px;flex:1;min-width:260px}.ced-f label{display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--muted)}
 .ced-cols{display:flex;gap:14px}.ced-cols input[type=color]{width:90px;height:34px;padding:2px;background:none;border:1px solid var(--line);cursor:pointer}
 .ced-pl{margin-top:14px}.ced-ph{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:6px}
-.ced-rows{display:grid;grid-template-columns:1fr 1fr;gap:4px 14px;max-height:calc(100vh - 486px);min-height:160px;overflow:auto}
+.ced-rows{display:grid;grid-template-columns:1fr 1fr;gap:4px 14px;max-height:calc(100vh - 516px);min-height:140px;overflow:auto}
 .ced-r{display:grid;grid-template-columns:28px 52px 1fr auto;gap:6px;align-items:center}
 .ced-r input{padding:4px 6px;font-size:13px;min-width:0}.ced-pos{font-size:11px;font-weight:700;color:var(--muted)}
 .ced-note{margin:10px 0 0}
 @media (max-width:1100px){.ced{grid-template-columns:1fr}.ced-list{max-height:220px}.ced-rows{grid-template-columns:1fr;max-height:none}}
+@media (min-width:900px) and (max-width:1100px){
+  .scx{grid-template-columns:340px 1fr;gap:12px}.scx-grid{grid-template-columns:1fr}.scx-grid .scx-f{flex-direction:row;align-items:center;gap:8px}.scx-grid .scx-f span{width:56px;flex:none}
+  .scx-tasks{display:none}.scx-r{grid-template-columns:36px 1fr;padding:10px 12px}.scx-m{grid-column:1/-1;flex-direction:row;justify-content:space-between;align-items:center}
+  .ced{grid-template-columns:230px 1fr;gap:12px}.ced-list{max-height:calc(100vh - 272px)}.ced-rows{grid-template-columns:1fr;max-height:calc(100vh - 470px)}
+}
+@media (min-width:900px) and (max-width:1100px){
+  .scout{grid-template-columns:230px minmax(0,1fr) 250px;height:calc(100vh - 248px);min-height:420px;gap:10px}.sc-court{grid-column:auto;order:0}.sc-c{aspect-ratio:auto;flex:1}
+  .ced-rows{max-height:calc(100vh - 540px)}.ced-list{max-height:calc(100vh - 330px)}
+  .scx-form{gap:6px}.scx-grid{gap:5px}.scx-go .sm{display:none}.scx-sum{display:none}
+}
+/* cuenta en la nube */
+.cl-card{display:flex;align-items:center;gap:12px;padding:12px 14px;margin:0 0 12px;background:rgba(255,255,255,.04);border:1px solid var(--line)}
+.cl-card.on{border-color:rgba(34,197,94,.35)}
+.cl-ic{font-size:22px;width:38px;height:38px;display:grid;place-items:center;background:rgba(255,255,255,.06);flex:none}
+.cl-card.on .cl-ic{color:#6EE7A0}
+.cl-t{display:flex;flex-direction:column;gap:2px;flex:1;min-width:0}.cl-t b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cl-bt{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.ng-cloud{max-width:760px;margin:18px auto 0}.ng-cloud .cl-card{margin:0;background:rgba(0,0,0,.25)}
+.cl-ov{position:fixed;inset:0;z-index:600;background:rgba(4,8,12,.72);display:grid;place-items:center;padding:16px}
+.cl-box{width:min(440px,100%);display:flex;flex-direction:column;gap:10px;padding:22px}
+.cl-box h3{margin:0}.cl-box p{margin:0}
+.cl-f{display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--muted);font-weight:600}
+.cl-f input{padding:10px 12px;font-size:15px}
+.cl-box .btns{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:4px}
+.cl-vs{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.cl-v{display:flex;flex-direction:column;gap:4px;align-items:flex-start;padding:12px;background:rgba(255,255,255,.04);border:1px solid var(--line)}
+@media (max-width:600px){.cl-card{flex-wrap:wrap}.cl-bt{width:100%;justify-content:flex-start}.cl-vs{grid-template-columns:1fr}}
+.slots-mini .slot-m{flex-direction:row;align-items:baseline;gap:8px;padding:8px 12px;flex-wrap:wrap}
+.cl-card{padding:9px 12px;margin-bottom:10px}.cl-ic{width:32px;height:32px;font-size:18px}
+.of-hist .tbl{font-size:12px}.of-save .btns{flex-wrap:wrap}
 
 </style>
 </head>
@@ -2753,14 +2783,14 @@ function saveNow() {
       for (let n = 1; n <= 3; n++) try { localStorage.removeItem(slotKey(n) + "_bak"); } catch (e2) { }
       localStorage.setItem(k, str);
     }
-    localStorage.setItem("handballdt_slot", String(SLOT)); SAVE_ERR = false;
+    localStorage.setItem("handballdt_slot", String(SLOT)); SAVE_ERR = false; if (typeof clQueue === "function") clQueue();
   } catch (e) { SAVE_ERR = true; logErr("save", e); }
 }
 function load(n = SLOT) { try { const s = localStorage.getItem(slotKey(n)); return s ? JSON.parse(s) : null; } catch (e) { logErr("load", e); return null; } }
 function loadBak(n = SLOT) { try { const s = localStorage.getItem(slotKey(n) + "_bak"); return s ? JSON.parse(s) : null; } catch (e) { return null; } }
 // registro de errores (los últimos 10) para poder diagnosticar desde la tablet
 function logErr(where, e) { try { const L = JSON.parse(localStorage.getItem("handballdt_err") || "[]"); L.push({ t: new Date().toISOString(), w: where, m: String(e && e.message || e).slice(0, 200), s: String(e && e.stack || "").split("\n").slice(0, 4).join(" | ").slice(0, 400), v: UI && UI.view }); localStorage.setItem("handballdt_err", JSON.stringify(L.slice(-10))); } catch (x) { } }
-function wipe(n = SLOT) { if (n === SLOT && SAVE_T) { clearTimeout(SAVE_T); SAVE_T = null; } try { localStorage.removeItem(slotKey(n)); } catch (e) { } }
+function wipe(n = SLOT) { if (n === SLOT && SAVE_T) { clearTimeout(SAVE_T); SAVE_T = null; } try { localStorage.removeItem(slotKey(n)); } catch (e) { } if (typeof clDelete === "function") clDelete(n); }
 function downloadSave(obj) {
   const name = `handball-dt-${DB.clubs[obj.myClub].n.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "")}-${seasonLabel(obj.season).replace("/", "-")}.json`;
   const data = JSON.stringify(obj);
@@ -2772,6 +2802,147 @@ function downloadSave(obj) {
     UI.modal = { title: "No se pudo descargar", text: "Este navegador no dejó guardar el archivo. Probá abrir el juego en otra pestaña.", ok: "Entendido", run: () => render() }; render();
   });
 }
+
+// ---------- CUENTA EN LA NUBE (Supabase): la misma partida en la compu y en la tablet ----------
+const CLOUD_URL = "https://wtaegzdubmuwvhwkubbw.supabase.co", CLOUD_KEY = "sb_publishable_19LzzA_QHt5qOWR-P15j-Q_JjxlOvMB";
+let CL = {}; try { CL = JSON.parse(localStorage.getItem("handballdt_cloud") || "{}") || {}; } catch (e) { CL = {}; }
+CL.sync = CL.sync || {};
+const clSave = () => { try { localStorage.setItem("handballdt_cloud", JSON.stringify(CL)); } catch (e) { } };
+const clOn = () => !!(CL.rt && CL.uid);
+let CL_T = null, CL_BUSY = false, CL_STATE = "", CL_CHECKING = false;
+function clErrMsg(j, st) {
+  const m = String((j && (j.msg || j.error_description || j.message || j.error)) || "").toLowerCase();
+  if (/invalid login|invalid_grant|credentials/.test(m)) return "El mail o la contraseña no coinciden.";
+  if (/already registered|already exists|user_already/.test(m)) return "Ese mail ya tiene cuenta. Tocá «Entrar».";
+  if (/password.*(6|short|weak)|weak_password/.test(m)) return "La contraseña tiene que tener al menos 6 caracteres.";
+  if (/email.*invalid|invalid.*email|validate email/.test(m)) return "Ese mail no parece válido.";
+  if (/not confirmed/.test(m)) return "Supabase pide confirmar el mail: revisá que esté apagado «Confirmar correo electrónico».";
+  if (/rate|too many/.test(m) || st === 429) return "Muchos intentos seguidos. Esperá un minuto y probá de nuevo.";
+  return "No se pudo entrar" + (m ? ` (${m.slice(0, 80)})` : "") + ".";
+}
+async function clFetch(url, opt) {
+  try { return await fetch(url, opt); }
+  catch (e) { throw new Error(navigator.onLine === false ? "Sin internet. Probá cuando tengas conexión." : "No se pudo conectar con la nube. Si estás jugando desde Claude, iniciá sesión en el juego instalado o en la página del juego."); }
+}
+function clSetSess(j, email) { CL = { email: email || CL.email, uid: j.user ? j.user.id : CL.uid, at: j.access_token, rt: j.refresh_token, exp: Date.now() + (j.expires_in || 3600) * 1000, sync: CL.sync || {}, last: CL.last }; clSave(); }
+async function clAuth(kind, email, pass) {
+  const r = await clFetch(`${CLOUD_URL}/auth/v1/${kind === "up" ? "signup" : "token?grant_type=password"}`, { method: "POST", headers: { apikey: CLOUD_KEY, "Content-Type": "application/json" }, body: JSON.stringify({ email, password: pass }) });
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(clErrMsg(j, r.status));
+  if (!j.access_token) throw new Error(kind === "up" && j.id && (!j.identities || !j.identities.length) ? "Ese mail ya tiene cuenta. Tocá «Entrar»." : "La cuenta se creó, pero Supabase pide confirmar el mail: revisá que esté apagado «Confirmar correo electrónico».");
+  CL.sync = {}; clSetSess(j, email);
+}
+async function clToken() {
+  if (!clOn()) return null; if (Date.now() < (CL.exp || 0) - 60000) return CL.at;
+  const r = await clFetch(`${CLOUD_URL}/auth/v1/token?grant_type=refresh_token`, { method: "POST", headers: { apikey: CLOUD_KEY, "Content-Type": "application/json" }, body: JSON.stringify({ refresh_token: CL.rt }) });
+  if (!r.ok) { if (r.status === 400 || r.status === 401) { CL = { email: CL.email, sync: {} }; clSave(); clPaint(); } throw new Error("La sesión venció. Volvé a entrar."); }
+  clSetSess(await r.json()); return CL.at;
+}
+async function clReq(path, opt = {}) {
+  const t = await clToken(); if (!t) throw new Error("Sin sesión.");
+  const r = await clFetch(`${CLOUD_URL}/rest/v1/${path}`, { ...opt, headers: { apikey: CLOUD_KEY, Authorization: "Bearer " + t, "Content-Type": "application/json", ...(opt.headers || {}) } });
+  if (!r.ok) throw new Error("La nube respondió " + r.status + ": " + (await r.text()).slice(0, 120));
+  const tx = await r.text(); return tx ? JSON.parse(tx) : null;
+}
+function clMeta(o) { const ua = navigator.userAgent; return { club: o.myClub, cn: DB.clubs[o.myClub] ? DB.clubs[o.myClub].n : "", season: o.season, day: o.day, ver: typeof GAME_VER !== "undefined" ? GAME_VER : "", dev: /iPad|Tablet|Android(?!.*Mobile)/i.test(ua) ? "la tablet" : /Mobi|iPhone/i.test(ua) ? "el celular" : "la compu" }; }
+function clQueue() { if (!clOn() || !G) return; clearTimeout(CL_T); CL_T = setTimeout(() => { CL_T = null; clPush(); }, 8000); }
+async function clPush(slot = SLOT, obj = G) {
+  if (!clOn() || !obj) return; if (CL_BUSY) { clQueue(); return; }
+  CL_BUSY = true; CL_STATE = "up"; clPaint();
+  try {
+    const now = new Date().toISOString();
+    await clReq("hdt_saves?on_conflict=user_id,slot", { method: "POST", headers: { Prefer: "resolution=merge-duplicates,return=minimal" }, body: JSON.stringify({ user_id: CL.uid, slot, data: obj, meta: slot ? clMeta(obj) : { mods: true }, updated_at: now }) });
+    CL.sync[slot] = { at: now, day: obj.day, season: obj.season }; CL.last = Date.now(); clSave(); CL_STATE = "ok";
+  } catch (e) { CL_STATE = "err"; CL.errMsg = e.message; logErr("cloud-push", e); }
+  CL_BUSY = false; clPaint();
+}
+let CLM_T = null; function clPushMods() { if (!clOn()) return; clearTimeout(CLM_T); CLM_T = setTimeout(() => clPush(0, MODS), 3000); }
+async function clDelete(n) { if (!clOn()) return; try { await clReq(`hdt_saves?slot=eq.${n}`, { method: "DELETE" }); delete CL.sync[n]; clSave(); } catch (e) { logErr("cloud-del", e); } }
+function clWhen(iso) { const m = Math.round((Date.now() - new Date(iso)) / 60000); return m < 1 ? "recién" : m < 60 ? `hace ${m} min` : m < 1440 ? `hace ${Math.round(m / 60)} h` : `hace ${Math.round(m / 1440)} días`; }
+function clDayLabel(season, day) { try { const d = seasonStart(season); d.setDate(d.getDate() + (day || 0)); return `${d.getDate()} de ${MESES[d.getMonth()]} de ${d.getFullYear()}`; } catch (e) { return ""; } }
+async function clDownload(n) {
+  const rows = await clReq(`hdt_saves?slot=eq.${n}&select=data,updated_at`); const row = rows && rows[0]; if (!row) return false;
+  if (n === 0) { MODS = Object.assign({ kit: {}, cn: {}, pn: {}, num: {} }, row.data || {}); try { localStorage.setItem("handballdt_mods", JSON.stringify(MODS)); } catch (e) { } applyMods(); }
+  else { try { localStorage.setItem(slotKey(n), JSON.stringify(row.data)); } catch (e) { throw new Error("No hay lugar en este aparato para guardar la partida."); } }
+  CL.sync[n] = { at: row.updated_at, day: row.data && row.data.day, season: row.data && row.data.season }; clSave(); return true;
+}
+// compara lo que hay en la nube con lo de este aparato y ofrece traer o subir
+async function clCheck(afterLogin) {
+  if (!clOn() || CL_CHECKING) return; CL_CHECKING = true;
+  try {
+    if (G) flushSave();
+    const rows = await clReq("hdt_saves?select=slot,meta,updated_at") || [], conflicts = []; let got = 0;
+    for (const n of [0, 1, 2, 3]) {
+      const row = rows.find(r => r.slot === n), syn = CL.sync[n], local = n ? load(n) : (Object.keys(MODS.kit).length + Object.keys(MODS.cn).length + Object.keys(MODS.pn).length + Object.keys(MODS.num).length ? MODS : null);
+      const cloudNew = row && (!syn || row.updated_at > syn.at);
+      if (n === 0) { if (cloudNew) { await clDownload(0); got++; } else if (!row && local) await clPush(0, MODS); continue; }
+      if (cloudNew) {
+        const m = row.meta || {};
+        if (!local) { await clDownload(n); got++; }
+        else if (local.season === m.season && local.day === m.day && local.myClub === m.club) { CL.sync[n] = { at: row.updated_at, day: m.day, season: m.season }; clSave(); }
+        else conflicts.push({ n, row, local });
+      } else if (local && (!row || !syn || syn.day !== local.day || syn.season !== local.season)) await clPush(n, local);
+    }
+    if (got && !G) { UI.ng = { step: "slots" }; UI.newSlot = null; render(); }
+    if (got) toast(got === 1 ? "Se trajo una partida de la nube." : `Se trajeron ${got} cosas de la nube.`);
+    else if (afterLogin && !conflicts.length) toast("Listo: tus partidas quedaron guardadas en la nube.");
+    if (conflicts.length) clAsk(conflicts);
+    CL_STATE = "ok"; CL.last = Date.now(); clSave();
+  } catch (e) { CL_STATE = "err"; CL.errMsg = e.message; logErr("cloud-check", e); if (afterLogin) toast(e.message); }
+  CL_CHECKING = false; clPaint();
+}
+function clAsk(list) {
+  const c = list[0]; if (!c) return; if (UI.live) { setTimeout(() => clAsk(list), 20000); return; }
+  const m = c.row.meta || {}, lc = c.local, ov = document.createElement("div"); ov.id = "cl-ov"; ov.className = "cl-ov";
+  ov.innerHTML = `<div class="cl-box card"><span class="kicker">PARTIDA ${c.n} · HAY OTRA VERSIÓN EN LA NUBE</span><h3>¿Con cuál seguís?</h3>
+    <div class="cl-vs"><div class="cl-v"><span class="sm muted">En la nube · desde ${esc(m.dev || "otro aparato")} · ${clWhen(c.row.updated_at)}</span>${m.club != null && DB.clubs[m.club] ? badge(m.club, 40) : ""}<b>${esc(m.cn || "")}</b><span class="sm">${esc(clDayLabel(m.season, m.day))}</span></div>
+    <div class="cl-v"><span class="sm muted">En este aparato</span>${badge(lc.myClub, 40)}<b>${esc(DB.clubs[lc.myClub].n)}</b><span class="sm">${esc(clDayLabel(lc.season, lc.day))}</span></div></div>
+    <p class="sm muted">La que no elijas se reemplaza por la otra.</p>
+    <div class="btns"><button class="btn" data-clx="pull">Traer la de la nube</button><button class="btn ghost" data-clx="keep">Seguir con la de este aparato</button></div></div>`;
+  document.body.appendChild(ov);
+  ov.addEventListener("click", async e => {
+    const b = e.target.closest("[data-clx]"); if (!b) return; b.disabled = true;
+    try {
+      if (b.dataset.clx === "pull") { await clDownload(c.n); ov.remove(); if (G && c.n === SLOT) { G = null; location.reload(); return; } if (!G) render(); toast("Listo, trajiste la partida de la nube."); }
+      else { ov.remove(); await clPush(c.n, c.local); toast("Listo, la nube quedó con la partida de este aparato."); }
+    } catch (err) { b.disabled = false; toast(err.message); return; }
+    clAsk(list.slice(1));
+  });
+}
+// tarjeta de la cuenta (en Partidas y en Despacho)
+function clCardHTML() {
+  if (!clOn()) return `<div class="cl-card" id="cl-card"><div class="cl-ic">☁</div><div class="cl-t"><b>Jugá la misma partida en la compu y en la tablet</b><span class="sm muted">${CL.email ? `Se cerró la sesión de ${esc(CL.email)}.` : "Creá una cuenta con tu mail y una contraseña. La partida se guarda sola en la nube."}</span></div><button class="btn" data-clopen="1">Iniciar sesión</button></div>`;
+  const st = CL_STATE === "up" ? "Subiendo…" : CL_STATE === "err" ? `<b class="bad">No se pudo sincronizar.</b> ${esc(CL.errMsg || "")}` : CL.last ? `Sincronizado ${clWhen(new Date(CL.last).toISOString())}` : "Conectado";
+  return `<div class="cl-card on" id="cl-card"><div class="cl-ic">☁</div><div class="cl-t"><b>${esc(CL.email || "Cuenta")}</b><span class="sm muted">${st}</span></div><div class="cl-bt"><button class="chip" data-clsync="1">Sincronizar ahora</button><button class="chip" data-clout="1">Cerrar sesión</button></div></div>`;
+}
+function clPaint() { const c = document.getElementById("cl-card"); if (c) c.outerHTML = clCardHTML(); }
+function clLoginOpen() {
+  if (document.getElementById("cl-ov")) return; const ov = document.createElement("div"); ov.id = "cl-ov"; ov.className = "cl-ov";
+  ov.innerHTML = `<form class="cl-box card" autocomplete="on"><span class="kicker">CUENTA DE HANDBALL DT</span><h3>Iniciar sesión</h3><p class="sm muted">Usá el mismo mail y contraseña en todos tus aparatos. Si es la primera vez, tocá «Crear cuenta».</p>
+    <label class="cl-f">Mail<input type="email" name="email" required autocomplete="email" value="${esc(CL.email || "")}"></label>
+    <label class="cl-f">Contraseña<input type="password" name="pass" required minlength="6" autocomplete="current-password" placeholder="Al menos 6 caracteres"></label>
+    <p class="cl-err bad sm" hidden></p>
+    <div class="btns"><button class="btn" type="submit" data-clk="in">Entrar</button><button class="btn ghost" type="button" data-clk="up">Crear cuenta</button><button class="link" type="button" data-clk="x">Cancelar</button></div></form>`;
+  document.body.appendChild(ov); const f = ov.querySelector("form"), err = ov.querySelector(".cl-err"); setTimeout(() => (f.email.value ? f.pass : f.email).focus(), 50);
+  const go = async kind => {
+    const email = f.email.value.trim(), pass = f.pass.value; err.hidden = true;
+    if (!/^\S+@\S+\.\S+$/.test(email)) { err.textContent = "Poné un mail válido."; err.hidden = false; return; }
+    if (pass.length < 6) { err.textContent = "La contraseña tiene que tener al menos 6 caracteres."; err.hidden = false; return; }
+    f.querySelectorAll("button").forEach(b => b.disabled = true);
+    try { await clAuth(kind, email, pass); ov.remove(); clPaint(); toast(kind === "up" ? "Cuenta creada. Subiendo tus partidas…" : "Entraste. Revisando la nube…"); await clCheck(true); }
+    catch (e) { err.textContent = e.message; err.hidden = false; f.querySelectorAll("button").forEach(b => b.disabled = false); }
+  };
+  f.addEventListener("submit", e => { e.preventDefault(); go("in"); });
+  ov.addEventListener("click", e => { const b = e.target.closest("[data-clk]"); if (!b) { if (e.target === ov) ov.remove(); return; } if (b.dataset.clk === "up") go("up"); else if (b.dataset.clk === "x") ov.remove(); });
+}
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-clopen],[data-clsync],[data-clout]"); if (!b) return; e.stopPropagation();
+  if (b.dataset.clopen) clLoginOpen();
+  else if (b.dataset.clsync) { if (G) { flushSave(); } clCheck(false).then(() => { if (CL_STATE === "ok") toast("Todo al día con la nube."); }); }
+  else if (b.dataset.clout) { const t = CL.at; fetch(`${CLOUD_URL}/auth/v1/logout`, { method: "POST", headers: { apikey: CLOUD_KEY, Authorization: "Bearer " + t } }).catch(() => { }); CL = { email: CL.email, sync: {} }; clSave(); clPaint(); toast("Cerraste la sesión. Las partidas siguen en este aparato."); }
+}, true);
+addEventListener("online", () => clCheck(false));
+let CL_HID = 0; document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden") { CL_HID = Date.now(); if (CL_T) { clearTimeout(CL_T); CL_T = null; clPush(); } } else if (CL_HID && Date.now() - CL_HID > 120000) clCheck(false); });
 
 // pseudoaleatorio fijo por semilla (para escudos y caras)
 function seedRnd(seed) { let s = (seed * 2654435761) >>> 0; return () => { s = (s + 0x6D2B79F5) >>> 0; let t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
@@ -2816,7 +2987,7 @@ const CLUB_KIT = {
 };
 // cambios del editor de clubes: colores, nombres de clubes y jugadores (valen para todas las partidas de este dispositivo)
 let MODS = { kit: {}, cn: {}, pn: {}, num: {} }; try { MODS = Object.assign(MODS, JSON.parse(localStorage.getItem("handballdt_mods") || "{}")); } catch (e) { }
-function saveMods() { try { localStorage.setItem("handballdt_mods", JSON.stringify(MODS)); } catch (e) { } if (typeof JERSEY_CACHE !== "undefined") JERSEY_CACHE.clear(); }
+function saveMods() { try { localStorage.setItem("handballdt_mods", JSON.stringify(MODS)); } catch (e) { } if (typeof JERSEY_CACHE !== "undefined") JERSEY_CACHE.clear(); if (typeof clPushMods === "function") clPushMods(); }
 function applyMods() { for (const ci in MODS.cn) if (DB.clubs[ci]) DB.clubs[ci].n = MODS.cn[ci]; for (const pid in MODS.pn) if (DB.players[pid]) DB.players[pid][0] = MODS.pn[pid]; for (const pid in MODS.num) if (DB.players[pid]) DB.players[pid][7] = MODS.num[pid]; }
 function clubKit(ci) {
   const mk = MODS.kit[ci]; if (mk) return mk; const k = CLUB_KIT[(typeof CLUB_N0 !== "undefined" && CLUB_N0[ci]) || club(ci).n]; if (k) return k;
@@ -6819,12 +6990,13 @@ function vOffice() {
       ${G.fired ? `<p>Sin club. Elegí una de las propuestas para seguir.</p>` : `<div class="kv"><span>Club</span><b>${esc(club(G.myClub).n)}</b></div><div class="kv"><span>Contrato hasta</span><b>junio de ${G.coach.until + 1}</b></div><div class="kv"><span>En el cargo desde</span><b>${seasonLabel(G.coach.since)}</b></div><div class="kv"><span>Objetivo</span><b>${esc(G.obj.text)}</b></div>`}
     </section>
     ${offers ? `<section class="card span2"><div class="card-h"><span class="kicker">${G.fired ? "PROPUESTAS PARA DIRIGIR" : "TE QUIEREN EN OTROS CLUBES"}</span></div>${G.fired ? "" : `<p class="sm muted">Si firmás, ${G.ended ? "arrancás la temporada que viene en el club nuevo" : "te vas ahora mismo"}. Si no, seguís acá.</p>`}<div class="jobs">${offers}</div>${G.fired ? "" : `<button class="link sm" data-act="jobno">Rechazar todas</button>`}</section>` : ""}
-    <section class="card flush span2"><div class="card-h"><span class="kicker">TRAYECTORIA</span></div>${hist ? `<table class="tbl"><thead><tr><th>TEMP.</th><th class="tl">CLUB</th><th>LIGA</th><th>PUESTO</th><th>OBJETIVO</th><th>CHAMPIONS</th></tr></thead><tbody>${hist}</tbody></table>` : `<p class="muted pad">Todavía no terminaste ninguna temporada.</p>`}</section>
-    <section class="card span2"><div class="card-h"><span class="kicker">PARTIDA</span></div>
+    <section class="card flush of-hist"><div class="card-h"><span class="kicker">TRAYECTORIA</span></div>${hist ? `<table class="tbl"><thead><tr><th>TEMP.</th><th class="tl">CLUB</th><th>LIGA</th><th>PUESTO</th><th>OBJETIVO</th><th>CHAMPIONS</th></tr></thead><tbody>${hist}</tbody></table>` : `<p class="muted pad">Todavía no terminaste ninguna temporada.</p>`}</section>
+    <section class="card of-save"><div class="card-h"><span class="kicker">PARTIDA</span></div>
+      ${clCardHTML()}
       <p class="sm">Estás jugando en la ranura ${SLOT}. Se guarda sola cada vez que avanzás.${SAVE_ERR ? ` <b class="bad">El navegador no dejó guardar: exportá el archivo para no perder nada.</b>` : ""}</p>
       <div class="slots-mini">${filled.map((s, i) => `<div class="slot-m ${i + 1 === SLOT ? "on" : ""}"><span class="kicker">RANURA ${i + 1}</span>${s ? `<b>${esc(DB.clubs[s.myClub].n)}</b><span class="muted sm">${seasonLabel(s.season)}</span>` : `<span class="muted sm">Libre</span>`}</div>`).join("")}</div>
       <div class="btns"><button class="btn" data-act="export">Exportar partida</button><button class="btn ghost" data-act="newgame">Ir a la pantalla de partidas</button></div>
-      <p class="muted sm">El archivo exportado se puede importar en otra computadora o celular desde la pantalla de partidas.</p>
+      <p class="muted sm">${clOn() ? "Con la sesión iniciada la partida viaja sola. El archivo sirve como copia." : "El archivo se importa desde la pantalla de partidas."}</p>
     </section>
   </div>`;
 }
@@ -6886,11 +7058,12 @@ function renderStart() {
   UI.ng = UI.ng || { step: any ? "slots" : "coach" };
   if (UI.newSlot == null && UI.ng.step !== "slots") UI.newSlot = (slots.find(x => !x.s) || slots[0]).n;
   const c = UI.cs || (UI.cs = { name: "", nat: "ARG", age: 35, path: "formativas", style: "equilibrado", spec: "tactico" }), st = UI.ng.step;
-  const head = `<header class="ng-h"><span class="ng-logo">HANDBALL <b>DT</b></span>${st !== "slots" ? ngProgress(st) : ""}${st !== "slots" && any ? `<button class="link sm ng-x" data-ng="slots">Volver a las partidas</button>` : ""}</header>`;
+  const head = `<header class="ng-h"><span class="ng-logo">HANDBALL <b>DT</b></span>${st !== "slots" ? ngProgress(st) : ""}${st !== "slots" && any ? `<button class="link sm ng-x" data-ng="slots">Volver a las partidas</button>` : ""}${!any && st === "coach" && !clOn() ? `<button class="link sm ng-x" data-clopen="1">¿Ya jugás en otro aparato? Iniciá sesión</button>` : ""}</header>`;
   let body = "";
   if (st === "slots") {
     body = `<div class="ng-slots">${slots.map(({ n, s: sv }) => sv ? `<div class="ngs" style="--k1:${clubColors(sv.myClub)[0]}"><span class="ngs-n">PARTIDA ${n}</span><span class="ngs-cr">${badge(sv.myClub, 84)}</span><b>${esc(DB.clubs[sv.myClub].n)}</b><span class="sm">${sv.coachP ? esc(sv.coachP.name) + " · " : ""}Temporada ${seasonLabel(sv.season)}</span><button class="btn" data-sv="${n}" data-svact="resume">Continuar</button><div class="ngs-l"><button class="link sm" data-sv="${n}" data-svact="export">Exportar</button><button class="link sm" data-sv="${n}" data-svact="del">Borrar</button></div></div>`
       : `<button class="ngs empty" data-ngnew="${n}"><span class="ngs-n">PARTIDA ${n}</span><span class="ngs-plus">+</span><b>Nueva carrera</b><span class="sm">Elegí club y arrancá de cero</span></button>`).join("")}</div>
+      <div class="ng-cloud">${clCardHTML()}</div>
       <div class="ng-imp"><label class="btn ghost">Importar partida desde archivo<input type="file" id="imp-file" accept=".json,application/json" hidden></label></div>`;
   } else if (st === "coach") {
     const ch = (key, map, sub) => `<div class="ng-opts">${Object.entries(map).map(([k, v]) => `<button class="ng-o ${c[key] === k ? "on" : ""}" data-cs="${key}" data-val="${k}"><b>${v[0]}</b><span>${sub ? sub(k, v) : typeof v[1] === "string" ? v[1] : ""}</span></button>`).join("")}</div>`;
@@ -7823,7 +7996,7 @@ document.addEventListener("click", e => {
 });
 document.addEventListener("change", e => { const s = e.target.closest("select[data-scf]"); if (s && UI.scF) { const k = s.dataset.scf; UI.scF[k] = k === "dur" ? +s.value : s.value; if (k === "pos") UI.scF.prof = "cualquiera"; render(); } });
 // ---------- EDITOR DE CLUBES: colores, nombre y plantel ----------
-const PATS = [["l", "Lisa"], ["v", "Bastones"], ["h", "Franjas"], ["c", "Faja"], ["b", "Banda"], ["m", "Mangas"]];
+const PATS = [["l", "Lisa"], ["v", "Bastones"], ["h", "Franja"], ["b", "Banda"], ["m", "Mitades"], ["c", "En V"]];
 function vClubEd() {
   const E = UI.ced = UI.ced || { lg: G ? G.clubLeague[G.myClub] : "arg1", ci: G ? G.myClub : 16 };
   const lgClubs = DB.clubs.map((c, i) => i).filter(i => (G ? G.clubLeague[i] : DB.clubs[i].l) === E.lg).sort((a, b) => club(a).n.localeCompare(club(b).n, "es"));
@@ -7893,8 +8066,9 @@ function vRival() {
   </div>`;
 }
 // ---------- MEJORAS Y ACTUALIZACIONES ----------
-const GAME_VER = "3.1";
+const GAME_VER = "3.2";
 const CHANGELOG = [
+  ["3.2", "15 de diciembre de 2026", ["Cuenta en la nube: iniciá sesión con tu mail y una contraseña y jugá la misma partida en la compu y en la tablet. Se guarda sola mientras jugás.", "Si en dos aparatos avanzaste distinto, el juego te muestra las dos versiones y elegís con cuál seguir.", "Los cambios del Editor de clubes también viajan con tu cuenta."]],
   ["3.1", "4 de diciembre de 2026", ["Scouting: le das encargos al ojeador (puesto, qué buscás, perfil, edad, región, cuánto podés pagar y por cuánto tiempo). Te va mandando informes y, cuantos más partidos ve, mejor conoce al jugador.", "Seguidos: marcá jugadores para que el ojeador los siga viendo cada semana.", "Editor de clubes (Club › Editor): cambiá colores, diseño de camiseta, nombre del club y los nombres y números de los jugadores.", "Nuestra Señora de Luján ahora juega de azul y rojo."]],
   ["3.0", "4 de diciembre de 2026", ["Rojas y azules como en el handball: la roja termina en ese partido y no suspende. La tarjeta azul va con informe y puede costar de una a tres fechas. Las suspensiones por roja que tenías se levantaron.", "Vestuario con más vida: el DT al lado de la pizarra señalando mientras habla, el jugador que te plantea algo se para y los demás lo miran, la tele pasa el video en loop y en el banco respiran, toman agua y tienen la toalla al hombro.", "La pizarra muestra tu defensa real (6:0, 5:1 o 3:2:1) y se actualiza con lo que decidís.", "En el celular, el vestuario se acerca al que está hablando."]],
   ["2.9", "4 de diciembre de 2026", ["Vestuario nuevo en el entretiempo: pizarra con el resultado, tele con el video del primer tiempo y los siete sentados en sus casillas. El que habla se ilumina.", "Charla con más variedad: frases distintas según el resultado, y nuevos temas que te plantean los jugadores (dos exclusiones encima, el arquero que no ataja o está enchufado, el goleador rival, el pivote que no recibe).", "Arreglo: ya no aparece el cursor de texto al tocar un texto."]],
@@ -8032,6 +8206,7 @@ document.addEventListener("keydown", e => { if (document.getElementById("splash"
   catch (e) { logErr("boot", e); const b = loadBak(); try { if (b && b.v) { G = migrate(b); trimSave(); UI.view = "home"; saveNow(); setTimeout(() => toast("La partida tenía un problema: abrí la copia del día anterior."), 1500); } else G = null; } catch (e2) { logErr("boot-bak", e2); G = null; } }
   render();
   if (!/[?&]nosplash/.test(location.search) && !window.NO_SPLASH) splashShow();
+  if (clOn()) setTimeout(() => clCheck(false), 2500);
   if (/[?&]instalar/.test(location.search) && !isStandalone()) { if (document.getElementById("splash")) window.INSTALL_ASK = true; else setTimeout(doInstall, 600); }
 })();
 
